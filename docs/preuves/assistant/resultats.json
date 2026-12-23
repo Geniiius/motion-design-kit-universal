@@ -1,5 +1,5 @@
 {
- "date": "2026-11-10",
+ "date": "2026-12-23",
  "machine": {
   "systeme": "Windows 11, AMD64",
   "processeur": "processeur Intel Core de PC portable (12 cœurs, 16 fils)",
@@ -11,7 +11,7 @@
   {
    "test": "Machine mesurée",
    "status": "PASS",
-   "detail": "Windows 11, AMD64 · processeur Intel Core de PC portable (12 cœurs, 16 fils) · plus de 32 Go · graphique Intel intégré ; petite carte NVIDIA (4,0 Go) · espace disque suffisant · 16.3 s"
+   "detail": "Windows 11, AMD64 · processeur Intel Core de PC portable (12 cœurs, 16 fils) · plus de 32 Go · graphique Intel intégré ; petite carte NVIDIA (4,0 Go) · espace disque suffisant · 6.3 s"
   },
   {
    "test": "Logiciels et versions lus",
@@ -41,22 +41,22 @@
   {
    "test": "Vérification complète",
    "status": "PASS",
-   "detail": "READY en 104 s : 17 READY, 0 WARNING, 0 FAILED, 0 OPTIONAL"
+   "detail": "READY en 46 s : 17 READY, 0 WARNING, 0 FAILED, 0 OPTIONAL"
   },
   {
    "test": "Essai vidéo : montage",
    "status": "PASS",
-   "detail": "vidéo de 3.0 s faite et contrôlée en 5 s · essai-montage.mp4 640x360"
+   "detail": "vidéo de 3.0 s faite et contrôlée en 4 s · essai-montage.mp4 640x360"
   },
   {
    "test": "Essai vidéo : création",
    "status": "PASS",
-   "detail": "vidéo de 3.2 s faite et contrôlée en 48 s · essai-creation.mp4 540x960"
+   "detail": "vidéo de 3.2 s faite et contrôlée en 14 s · essai-creation.mp4 540x960"
   },
   {
    "test": "Kit déjà configuré : contrôle de santé sans rien relancer",
    "status": "PASS",
-   "detail": "phase ready en 0.16 s, 12 usages prêts"
+   "detail": "phase ready en 0.09 s, 12 usages prêts"
   },
   {
    "test": "Diagnostic de réparation",
@@ -66,22 +66,22 @@
   {
    "test": "Désinstallation : liste seule",
    "status": "PASS",
-   "detail": "8 groupes, 2388 Mo ; jamais supprimés : perfil, out ; hors du kit : 3 élément(s) listés"
+   "detail": "8 groupes, 3129 Mo ; jamais supprimés : perfil, out ; hors du kit : 3 élément(s) listés"
   },
   {
    "test": "Comparaison des versions, sans rien mettre à jour",
    "status": "PASS",
-   "detail": "12 versions fixées comparées le 2026-11-10 ; plus récentes : remotion 4.0.540 → 4.0.542 (corrective); three 0.180.0 → 0.187.0 (majeure); react 19.1.0 → 19.3.1 (mineure); playwright 1.64.1 → 1.65.0 (mineure); playwright-core 1.64.1 → 1.65.0 (mineure); impeccable 4.8.0 → 4.8.2 (corrective); hyperframes 0.8.164 → 0.9.30 (majeure); mediapipe 1.2.0 → 1.2.2 (corrective)"
+   "detail": "12 versions fixées comparées le 2026-12-23 ; plus récentes : remotion 4.0.550 → 4.0.551 (corrective); three 0.180.0 → 0.188.0 (majeure); playwright 1.64.1 → 1.66.1 (mineure); playwright-core 1.64.1 → 1.66.1 (mineure); impeccable 4.8.0 → 4.13.20 (mineure); hyperframes 0.10.36 → 0.10.66 (corrective); mediapipe 1.2.0 → 1.5.0 (mineure); opencv-python 5.0.0.93 → 5.1.0.95 (mineure); onnxruntime 1.31.1 → 1.32.0 (mineure)"
   },
   {
    "test": "Journal et état sans donnée sensible",
    "status": "PASS",
-   "detail": "2 fichier(s) de journal lus : ni dossier personnel, ni nom d'utilisateur, ni clé"
+   "detail": "3 fichier(s) de journal lus : ni dossier personnel, ni nom d'utilisateur, ni clé"
   },
   {
    "test": "Blender 5.2.3 trouvé hors du PATH, mascotte rendue",
    "status": "PASS",
-   "detail": "2.0 s, 960x540, en 273 s"
+   "detail": "2.0 s, 960x540, en 71 s"
   }
  ],
  "bilan": [
@@ -110,7 +110,7 @@
    "title": "Moteur de création",
    "level": "required",
    "status": "READY",
-   "version": "4.0.540",
+   "version": "4.0.550",
    "detail": "fichiers présents à la version fixée ; une vidéo d'essai rendue pour de vrai"
   },
   {
@@ -152,8 +152,8 @@
    "title": "HyperFrames",
    "level": "optional",
    "status": "READY",
-   "version": "0.8.164",
-   "detail": "version fixée déjà en cache"
+   "version": "0.10.36",
+   "detail": "version fixée déjà en cache, avec le navigateur du moteur de création"
   },
   {
    "title": "Contrôle de design",
@@ -195,14 +195,14 @@
    "level": "required",
    "status": "READY",
    "version": null,
-   "detail": "vidéo de 3.0 s faite et contrôlée en 5 s"
+   "detail": "vidéo de 3.0 s faite et contrôlée en 4 s"
   },
   {
    "title": "Essai vidéo : création",
    "level": "required",
    "status": "READY",
    "version": null,
-   "detail": "vidéo de 3.2 s faite et contrôlée en 48 s"
+   "detail": "vidéo de 3.2 s faite et contrôlée en 14 s"
   }
  ],
  "conseils": [
@@ -212,65 +212,65 @@
   {
    "name": "remotion",
    "where": "template",
-   "pinned": "4.0.540",
-   "latest": "4.0.542",
+   "pinned": "4.0.550",
+   "latest": "4.0.551",
    "change": "corrective"
   },
   {
    "name": "three",
    "where": "template",
    "pinned": "0.180.0",
-   "latest": "0.187.0",
+   "latest": "0.188.0",
    "change": "majeure"
   },
   {
    "name": "react",
    "where": "template",
-   "pinned": "19.1.0",
+   "pinned": "19.3.1",
    "latest": "19.3.1",
-   "change": "mineure"
+   "change": "à jour"
   },
   {
    "name": "playwright",
    "where": "prompt-motion",
    "pinned": "1.64.1",
-   "latest": "1.65.0",
+   "latest": "1.66.1",
    "change": "mineure"
   },
   {
    "name": "playwright-core",
    "where": "modules/opuscar",
    "pinned": "1.64.1",
-   "latest": "1.65.0",
+   "latest": "1.66.1",
    "change": "mineure"
   },
   {
    "name": "impeccable",
    "where": "modules/design-check",
    "pinned": "4.8.0",
-   "latest": "4.8.2",
-   "change": "corrective"
+   "latest": "4.13.20",
+   "change": "mineure"
   },
   {
    "name": "hyperframes",
    "where": "cache de npm",
-   "pinned": "0.8.164",
-   "latest": "0.9.30",
-   "change": "majeure"
+   "pinned": "0.10.36",
+   "latest": "0.10.66",
+   "change": "corrective"
   },
   {
    "name": "mediapipe",
    "where": "option effects",
    "pinned": "1.2.0",
-   "latest": "1.2.2",
-   "change": "corrective"
+   "latest": "1.5.0",
+   "change": "mineure"
   },
   {
    "name": "opencv-python",
    "where": "option effects",
    "pinned": "5.0.0.93",
-   "latest": "5.0.0.93",
-   "change": "à jour"
+   "latest": "5.1.0.95",
+   "change": "mineure"
   },
   {
    "name": "faster-whisper",
@@ -283,8 +283,8 @@
    "name": "onnxruntime",
    "where": "option transcribe",
    "pinned": "1.31.1",
-   "latest": "1.31.1",
-   "change": "à jour"
+   "latest": "1.32.0",
+   "change": "mineure"
   },
   {
    "name": "kokoro-onnx",

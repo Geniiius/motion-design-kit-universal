@@ -6,15 +6,16 @@ Le code propre au kit est publié sous licence MIT, © 2026 Geniiius (fichier `L
 
 | Élément | Version | Licence | Note |
 |---|---|---|---|
-| Remotion et `@remotion/*` | 4.0.540 exact | **Licence Remotion** | Gratuit pour une personne, une entreprise jusqu'à 3 salariés, une association. **Au-delà : licence entreprise payante.** À vérifier avant un usage commercial |
-| three | 0.180.0 exact | MIT | |
-| `@react-three/fiber` | 9.3.0 exact | MIT | |
-| zod | 4.6.7 exact | MIT | Version exigée par Remotion 4.0.540 |
-| GSAP | 3.15.0 exact | Licence « no charge » de GreenSock | Gratuit, pas open source : voir gsap.com/standard-license |
+| Remotion et `@remotion/*` | 4.0.550 exact | **Licence Remotion** | Gratuit pour une personne, une entreprise jusqu'à 3 salariés, une association. **Au-delà : licence entreprise payante.** À vérifier avant un usage commercial |
+| three | 0.180.0 exact | MIT | 0.187.0 essayé le 23 décembre 2026 : les lumières changent l'aspect des scènes, sans gain. Non adopté |
+| `@react-three/fiber` | 9.8.2 exact | MIT | |
+| zod | 4.6.7 exact | MIT | Version exigée par Remotion 4.0.550 |
+| GSAP | 3.15.1 exact | Licence « no charge » de GreenSock | Gratuit, pas open source : voir gsap.com/standard-license |
 | Motion, lottie-web | exacts | MIT | |
+| semver | 7.8.6, imposé par `overrides` | ISC | Remotion 4.0.550 demande 7.5.3, qui a une faille connue (GHSA-rfgr-cjwv-66j6). À retirer quand Remotion passera à une version corrigée (4.0.551 le fait) |
 | Playwright | 1.64.1 exact | Apache-2.0 | |
 | `@fontsource/inter`, `@fontsource/space-grotesk` | 5.3.0 exact | OFL-1.1 | Polices locales |
-| HyperFrames | 0.8.164 fixé, téléchargé par `npx` | Apache-2.0 | Registre fixé sur `v0.8.164` |
+| HyperFrames | 0.10.36 fixé, téléchargé par `npx` | Apache-2.0 | Registre fixé sur `v0.10.36`. Demande Node 22.19 ou plus. Lancé par `python -m universal.cli hyperframes`, avec le navigateur du moteur de création : seul, il télécharge le sien (129 Mo) sans demander |
 | FFmpeg | installé par winget | LGPL/GPL selon la version | Programme externe, non redistribué |
 | Herk Edit Kit | commit `10511e5`, optionnel | Voir son `LICENSE` | Non testé ici |
 | Effets vidéo (`modules/video-effects`) | Commit `93140a9` de `Vibha-Ramprakash/claude-video-effects`, corrigé | MIT © 2026 Vibha Ramprakash | Corrections listées dans son `UPSTREAM.md` |
@@ -48,7 +49,7 @@ L'assistant n'ajoute aucune dépendance au kit : il n'utilise que la bibliothèq
 | Élément | Origine | Droits | Usage |
 |---|---|---|---|
 | `docs/STORYBOARD-AGENCY.md` | Méthode de `cblain100-prog/motion-design-claude-code` @`a89fc54` | MIT © 2026 Colin Blain | Résumé adapté. Aucun film, marque, musique ni média de ce dépôt |
-| `presets/hyperframes-0.8.164.json` | Noms de blocs de `heygen-com/hyperframes` @`v0.8.164` | Apache-2.0 | Noms seulement |
+| `presets/hyperframes-0.10.36.json` | Noms de blocs de `heygen-com/hyperframes` @`v0.10.36` | Apache-2.0 | Noms seulement |
 | `examples/modelos/RobotExpressive/` | three.js r180, Tomás Laulhé (Quaternius), modifications Don McCurdy | CC0 1.0 | Test d'import GLB, voir `LICENCE.txt` |
 | `examples/datos/co2_annmean_mlo.csv` | NOAA GML | Libre, citation demandée | Démonstrateur explainer, voir `SOURCE.txt` |
 | Nodo, décors, logo de test, médias de test | Créés par code pour ce kit | Sans tiers | `universal/fixtures.py`, `nodo.json` |

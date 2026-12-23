@@ -9,17 +9,18 @@ import locale
 import os
 import platform
 import shutil
+import stat
 import subprocess
 import tempfile
 import time
 import urllib.request
 from pathlib import Path
-from . import config, diagnostic, logs, modules, state
+from . import config, diagnostic, hyperframes, logs, modules, state
 
 ROOT = Path(__file__).resolve().parents[1]
 READY, WARNING, FAILED, OPTIONAL = 'READY', 'WARNING', 'FAILED', 'OPTIONAL'
-PINS = {'hyperframes': '0.8.164'}
-QUIET = {'HYPERFRAMES_SKIP_SKILLS': '1', 'HYPERFRAMES_NO_TELEMETRY': '1', 'HYPERFRAMES_NO_UPDATE_CHECK': '1', 'DO_NOT_TRACK': '1', 'NO_COLOR': '1'}
+PINS = {'hyperframes': hyperframes.PIN}
+QUIET = {**hyperframes.QUIET, 'NO_COLOR': '1'}
 CACHE_NOTE = 'Son navigateur de rendu se range dans le cache de Playwright, hors du dossier du kit.'
 
 # level: required (the kit's promise depends on it), recommended, optional. kind: system (lives on the computer), kit (lives in the kit folder), account.
@@ -69,7 +70,7 @@ PARTS = [
      'title': {'fr': 'Interfaces animées', 'es': 'Interfaces animadas', 'en': 'Animated interfaces'},
      'why': {'fr': 'Démonstrations d\'interface animées et film d\'une présentation.', 'es': 'Demostraciones de interfaz animadas y película de una presentación.',
              'en': 'Animated interface demos and the film of a presentation.'}},
-    {'id': 'hyperframes', 'level': 'optional', 'kind': 'kit', 'mb': None, 'needs': ['node'], 'outside': 'Se range dans le cache de npm, hors du dossier du kit.',
+    {'id': 'hyperframes', 'level': 'optional', 'kind': 'kit', 'mb': 115, 'needs': ['node'], 'outside': 'Se range dans le cache de npm, hors du dossier du kit. Se sert du navigateur du moteur de création.',
      'title': {'fr': 'HyperFrames', 'es': 'HyperFrames', 'en': 'HyperFrames'},
      'why': {'fr': 'Blocs prêts à l\'emploi en HTML : cartes, transitions, titres.', 'es': 'Bloques listos en HTML: tarjetas, transiciones, títulos.', 'en': 'Ready-made HTML blocks: cards, transitions, titles.'}},
     {'id': 'design-check', 'level': 'optional', 'kind': 'kit', 'mb': 20, 'needs': ['node'],
@@ -295,10 +296,7 @@ def _install_prompt_motion(run_) -> None:
 
 
 def _install_hyperframes(run_) -> None:
-    npx = shutil.which('npx')
-    if not npx:
-        raise RuntimeError('npx introuvable : il arrive avec Node.js.')
-    run_([npx, '--yes', f"hyperframes@{PINS['hyperframes']}", 'doctor'], cwd=ROOT / 'hyperframes-starter', check=False)
+    run_(hyperframes.command(['doctor']), cwd=ROOT / 'hyperframes-starter', env=hyperframes.environment(['doctor']), check=False)
 
 
 def _install_captions(run_) -> None:
@@ -426,6 +424,15 @@ def _check_node(deep: bool) -> tuple[str, str]:
     return (READY, 'exécute du code') if answer else (FAILED, 'Node est là mais ne répond pas')
 
 
+def _check_hyperframes(deep: bool) -> tuple[str, str]:
+    if diagnostic.numbers(diagnostic._out(['node', '--version']) or '')[:2] < hyperframes.NODE_MIN:
+        return WARNING, f"cette version demande Node.js {diagnostic.dotted(hyperframes.NODE_MIN)} ou plus"
+    found = hyperframes.browser()
+    if not found.exists():
+        return WARNING, 'sans navigateur : il se sert de celui du moteur de création, qui manque'
+    return READY, f"version fixée déjà en cache, avec {'le navigateur du moteur de création' if hyperframes.ENGINE in found.parents else 'son propre navigateur'}"
+
+
 def _check_captions(deep: bool) -> tuple[str, str]:
     if not deep:
         return READY, 'outil et modèle présents'
@@ -486,8 +493,7 @@ CHECKS = {
     'ffmpeg': _check_ffmpeg, 'node': _check_node,
     'engine-remotion': lambda deep: (READY, 'fichiers présents à la version fixée'),
     'captions': _check_captions, 'voice-local': _check_voice, 'effects': _check_effects, 'film-styles': _check_film, 'prompt-motion': _check_prompt_motion,
-    'hyperframes': lambda deep: (READY, 'version fixée déjà en cache'),
-    'design-check': _check_design,
+    'hyperframes': _check_hyperframes, 'design-check': _check_design,
     'blender': lambda deep: (READY, 'trouvé' + ('' if shutil.which('blender') else ' dans son dossier d\'installation')),
     'git': lambda deep: (READY, 'présent'), 'uv': lambda deep: (READY, 'présent'), 'python-modules': lambda deep: (READY, 'présent'),
     'elevenlabs': lambda deep: (READY, 'clé présente, valeur jamais lue. Service payant : chaque appel demande ton accord'),
@@ -698,6 +704,9 @@ REMOVABLE = [
 KEPT = [('perfil', 'ton profil : goûts, marques, historique'), ('out', 'tes vidéos et tes projets'), ('kit.config.local.json', 'tes réglages')]
 
 
+JUNCTION = getattr(stat, 'IO_REPARSE_TAG_MOUNT_POINT', -1)
+
+
 def weight(path: Path) -> int:
     if path.is_symlink() or not path.exists():
         return 0
@@ -709,8 +718,8 @@ def weight(path: Path) -> int:
         try:
             with os.scandir(stack.pop()) as it:
                 for entry in it:
-                    if entry.is_symlink():
-                        continue
+                    if entry.is_symlink() or getattr(entry.stat(follow_symlinks=False), 'st_reparse_tag', 0) == JUNCTION:
+                        continue  # a link to a folder: what is behind it is not ours to count, nor removed with it
                     if entry.is_dir(follow_symlinks=False):
                         stack.append(Path(entry.path))
                     else:

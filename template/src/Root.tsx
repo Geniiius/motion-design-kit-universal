@@ -17,6 +17,15 @@ const FORMATS = {
 type FormatName = keyof typeof FORMATS;
 const ALL = Object.keys(FORMATS) as FormatName[];
 
+// Proyectos de la persona: cada carpeta src/proyectos/<proyecto>/ con un registro.tsx aparece sola en el estudio y al renderizar.
+// Quedan fuera de git y del ZIP que se comparte. Este archivo no se toca para añadir un proyecto.
+declare global {
+  interface ImportMeta {
+    webpackContext(dir: string, opciones: { recursive: boolean; regExp: RegExp }): { keys(): string[]; (id: string): { Registro: React.FC } };
+  }
+}
+const registros = import.meta.webpackContext("./", { recursive: true, regExp: /^\.\/proyectos\/[^/]+\/registro\.tsx$/ });
+
 export const RemotionRoot: React.FC = () => (
   <>
     <Folder name="Promo">
@@ -78,5 +87,6 @@ export const RemotionRoot: React.FC = () => (
       ))}
     </Folder>
     <CompositionsUniversal />
+    {registros.keys().map((k) => React.createElement(registros(k).Registro, { key: k }))}
   </>
 );

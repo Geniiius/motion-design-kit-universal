@@ -4,7 +4,7 @@ Thanks for helping. Many people who use this kit do not code, so the bar is simp
 
 ## Ground rules
 
-1. **No personal data or media in the repository.** No real person's face, voice, name or project: demos use generated or CC0 material. `perfil/`, `out/`, `logs/`, `kit-state.json` and `kit.config.local.json` stay out of Git.
+1. **No personal data or media in the repository.** No real person's face, voice, name or project: demos use generated or CC0 material. `perfil/`, `out/`, `logs/`, `template/src/proyectos/`, `kit-state.json` and `kit.config.local.json` stay out of Git.
 2. **Nothing installs, downloads or deletes without an explicit yes** that names the element. A new installable part goes through the setup assistant.
 3. **Every dependency is pinned:**
    - npm: lockfiles;
@@ -31,10 +31,10 @@ Thanks for helping. Many people who use this kit do not code, so the bar is simp
 
 | Command | What it does |
 |---|---|
-| `python -m unittest discover -s tests -p "test_*.py"` | Unit tests: about 4 minutes, FFmpeg needed for the real-run tests |
+| `python tests/tout.py` | Unit tests, every file at the same time: under 2 minutes, FFmpeg needed for the real-run tests. One file: `python -m unittest tests.test_song` |
 | `python tests/traitements.py` | Real treatments on a generated talking video |
 | `python tests/assistant.py --hors-ligne` | The setup assistant on your machine |
-| `python tests/regression.py` | The engines |
+| `python tests/regression.py` | The engines, about 2 minutes |
 | `python tests/tokens.py` | Token measurements |
 | `python tests/rapport.py` | Rebuilds `docs/TEST-REPORT.md` and removes your machine's paths from the evidence |
 | `powershell -File tests\paquet.ps1 -Termes "words|that|must|not|appear"` | Windows only: the ZIP exactly as a newcomer gets it |

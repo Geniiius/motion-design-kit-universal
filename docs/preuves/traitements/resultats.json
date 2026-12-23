@@ -1,15 +1,15 @@
 {
- "source": "17.8 s, 1920x1080",
+ "source": "17.7 s, 1920x1080",
  "voix": true,
  "cas": [
   {
    "cas": "logo",
    "demande": "Ajoute mon logo à cette vidéo",
-   "attendu": "17.8 s, entière, avec le logo",
-   "obtenu": "t-logo.mp4 17.8 s 640x360 ; médias entiers, dans l'ordre",
+   "attendu": "17.7 s, entière, avec le logo",
+   "obtenu": "t-logo.mp4 17.7 s 640x360 ; médias entiers, dans l'ordre",
    "statut": "PASS",
    "notes": [],
-   "secondes": 5.8
+   "secondes": 5.2
   },
   {
    "cas": "silences",
@@ -18,31 +18,31 @@
    "obtenu": "t-silences.mp4 10.3 s 640x360",
    "statut": "PASS",
    "notes": [
-    "Silences : 4 coupes, 7.5 s retirées sur 17.8 s."
+    "Silences : 4 coupes, 7.5 s retirées sur 17.7 s."
    ],
-   "secondes": 7.1
+   "secondes": 5.3
   },
   {
    "cas": "vertical",
    "demande": "Mets ma vidéo au format TikTok",
    "attendu": "360x640, entière ; sans visage, image gardée sur fond flou",
-   "obtenu": "t-vertical.mp4 17.8 s 360x640",
+   "obtenu": "t-vertical.mp4 17.7 s 360x640",
    "statut": "PASS",
    "notes": [
     "Recadrage : aucun visage suivi de façon fiable, l'image entière est gardée sur un fond flou."
    ],
-   "secondes": 10.1
+   "secondes": 9.7
   },
   {
    "cas": "vertical, centre",
    "demande": "Mets ma vidéo au format TikTok (coupe au centre choisie)",
    "attendu": "360x640",
-   "obtenu": "t-vertical.mp4 17.8 s 360x640",
+   "obtenu": "t-vertical.mp4 17.7 s 360x640",
    "statut": "PASS",
    "notes": [
     "Recadrage : coupe au centre."
    ],
-   "secondes": 7.4
+   "secondes": 6.8
   },
   {
    "cas": "rien à changer",
@@ -53,7 +53,7 @@
    "notes": [
     "Silences : aucun silence notable trouvé, la vidéo reste telle quelle."
    ],
-   "secondes": 0.6
+   "secondes": 0.5
   },
   {
    "cas": "demande floue",
@@ -68,12 +68,12 @@
    "cas": "sous-titres",
    "demande": "Ajoute des sous-titres à ma vidéo",
    "attendu": "arrêt pour relecture, puis incrustés",
-   "obtenu": "t-sous-titres.mp4 17.8 s 640x360 ; deux arrêts avant ; transcrit : Bonjour et bienvenue dans cette vidéo. | Aujourd'hui, je vous montre | comment préparer un bon café. | Merci d'avoir regardé et à bientôt.",
+   "obtenu": "t-sous-titres.mp4 17.7 s 640x360 ; deux arrêts avant ; transcrit : Bonjour et bienvenue dans cette vidéo. | Aujourd'hui, je vous montre | comment préparer un bon café. | Merci d'avoir regardé et à bientôt.",
    "statut": "PASS",
    "notes": [
     "Sous-titres : fr, incrustés dans l'image."
    ],
-   "secondes": 9.4
+   "secondes": 7.3
   },
   {
    "cas": "traductions",
@@ -84,7 +84,7 @@
    "notes": [
     "Sous-titres : en, es, incrustés dans l'image."
    ],
-   "secondes": 19.0
+   "secondes": 14.1
   },
   {
    "cas": "extraits",
@@ -96,7 +96,7 @@
     "Extraits : 3 coupés sur des fins de mots.",
     "Recadrage : aucun visage suivi de façon fiable, l'image entière est gardée sur un fond flou."
    ],
-   "secondes": 17.4
+   "secondes": 13.4
   },
   {
    "cas": "chapitres",
@@ -107,7 +107,7 @@
    "notes": [
     "Chapitres : 3 écrits dans t-chapitres.chapitres.txt, à coller dans la description de la vidéo."
    ],
-   "secondes": 0.3
+   "secondes": 0.2
   },
   {
    "cas": "chaîne complète",
@@ -116,12 +116,12 @@
    "obtenu": "t-tout.mp4 10.3 s 360x640",
    "statut": "PASS",
    "notes": [
-    "Silences : 4 coupes, 7.5 s retirées sur 17.8 s.",
+    "Silences : 4 coupes, 7.5 s retirées sur 17.7 s.",
     "Recadrage : aucun visage suivi de façon fiable, l'image entière est gardée sur un fond flou.",
     "Sous-titres : 1 passage(s) se lisent vite parce que la personne parle vite. Condenser le texte de t-tout.fr.srt si la lecture gêne.",
     "Sous-titres : fr, incrustés dans l'image."
    ],
-   "secondes": 11.7
+   "secondes": 10.4
   },
   {
    "cas": "vidéo de 20 minutes",
@@ -132,7 +132,7 @@
    "notes": [
     "Silences : 343 coupes, 603.3 s retirées sur 1200.0 s."
    ],
-   "secondes": 275.0
+   "secondes": 73.5
   }
  ],
  "limite": "Les chiffres mesurent des durées, des formes et des nombres de fichiers. Le texte des sous-titres, le choix des extraits et des chapitres sont joués par ce script à la place de Claude. Le recadrage qui suit un visage n'est pas essayé ici : la vidéo d'essai ne montre personne."

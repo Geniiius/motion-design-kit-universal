@@ -29,7 +29,7 @@ Formatos y duraciones: `references/formats.md`. Estructuras narrativas: `referen
 | Necesidad | Motor | Dónde | Skills |
 |---|---|---|---|
 | Promo, Reel de texto, logo, datos, varios formatos desde un mismo código, props editables | **Remotion** (React) | `template/` | `remotion-motion-graphics`, `remotion-best-practices` (+ `remotion-captions`, `remotion-render`…) |
-| Vídeo HTML/CSS/GSAP, lanzamiento de producto, explainer, presentación, web → vídeo | **HyperFrames** (HeyGen) | `hyperframes-starter/` o `npx hyperframes init` | `hyperframes`, `general-video`, `product-launch-video`, `motion-graphics`, `faceless-explainer`, `music-to-video`… |
+| Vídeo HTML/CSS/GSAP, lanzamiento de producto, explainer, presentación, web → vídeo | **HyperFrames** (HeyGen) | `hyperframes-starter/` | `hyperframes`, `general-video`, `product-launch-video`, `motion-graphics`, `faceless-explainer`, `music-to-video`… |
 | Estilo **prompt-motion.com**: UI que se transforma con un cursor, showreel, HUD negro/naranja, bucle al BPM | **Prompt Motion** (HTML `seek(t)`) | `prompt-motion/` | `prompt-motion-style` (+ `claude-motion-design` para proyectos largos) |
 | **Tratar un vídeo entregado** (pódcast, entrevista, tutorial, cara a cámara): quitar silencios, extractos, vertical, subtítulos, traducciones, capítulos | **Tratamientos del kit** (FFmpeg, local) | raíz del kit | `video-workflows` |
 | Montaje de cara a cámara con tomas repetidas y errores que quitar, B-roll | **Herk Edit Kit** (opcional) | `workspaces/herk-edit-kit/` → abrir Claude **dentro de esa carpeta** | `make-a-video`, `short-form-edit`, `cut-mistakes`, `video-storytelling` |
@@ -53,6 +53,8 @@ Audio local gratuito: `python -m universal.cli voice`. **ElevenLabs** es de pago
 | Transcripción → subtítulos | `speech-to-text` |
 | Configurar / comprobar la API key | `setup-api-key` |
 
+**Precio antes del «sí»**, sea cual sea la herramienta de voz: `python -m universal.cli voice-cost --voice-id <id> --text-file <guion> --language <es|fr|en>` es gratis y da los créditos con la tarifa de la voz (algunas voces de la biblioteca cuestan dos o tres veces más por carácter; `--voice-id` se repite para comparar). Pide el «sí» con esa cifra y genera con `voice --provider elevenlabs --approve --max-credits <cifra>` (en Python, `max_credits=`): el kit no llama si la estimación la supera y lee el cargo real en el historial de la cuenta (`credits_billed_now`). Medido en 2026: efectos de sonido, 10 créditos por segundo pedido; música, 30 créditos por segundo.
+
 Flujo: escribir el guion con los tiempos del storyboard → generar la voz → medir su duración
 (`ffprobe`) y ajustar las escenas a ella → generar música (BPM del storyboard) y efectos →
 mezclar con `template/scripts/ffmpeg/add-audio.ps1` (ducking automático) o con `<Audio>` en Remotion.
@@ -73,21 +75,26 @@ Regla de oro: **toda animación depende del fotograma actual**. Nada de `setTime
 
 ## 5. Flujo Remotion (template)
 
-1. `cd template` · assets en `public/` (`images/`, `audio/`, `lottie/`, `footage/`, `captures/`).
-2. Duplicar una composición de `src/compositions/` o cambiar sus `defaultProps`
+1. **Una película propia va en `template/src/proyectos/<proyecto>/`**, nunca en `src/compositions/` (la plantilla que se comparte).
+   Un `registro.tsx` que exporta `Registro` con sus `<Composition>` basta: aparece sola, sin tocar `Root.tsx`. Medios en
+   `template/public/universal/<proyecto>/`. Las dos carpetas quedan fuera de git y del ZIP.
+2. Punto de partida: copiar una composición de `src/compositions/` o cambiar sus props
    (esquema zod → editable en el Studio). Paleta con la prop `palette` (`src/theme.ts`).
-3. Vista previa: `npm run studio`.
-4. **Verificar antes de entregar**: `npx remotion still <Id> out/check/x.png --frame=N --scale=0.4`
-   en 3–5 fotogramas clave (hook, mitad, CTA) y **mirar las imágenes**. Corregir. Repetir.
-5. Renderizar: `npx remotion render <Id> out/<nombre>.mp4` o `.\scripts\render-all.ps1 -Filtro Promo`.
-6. Control final: `.\scripts\ffmpeg\extract-frames.ps1 out\<nombre>.mp4` → mirar las imágenes.
-7. Exportar: `.\scripts\ffmpeg\social-export.ps1 out\<nombre>.mp4 -Plataforma instagram` (normaliza a -14 LUFS).
+3. Desde la raíz del kit, no con `npx remotion`: el kit prepara el proyecto una sola vez (cada llamada directa vuelve a copiar
+   todos los medios) y limpia los temporales. `python -m universal.cli creation list` da los identificadores.
+4. **Verificar antes de entregar**: `python -m universal.cli creation still <Id> --at 0.5,3,12 -o out/<proyecto>/cuadros`
+   (segundos: hook, mitad, CTA; todas las imágenes salen juntas) y **mirarlas**. Corregir. Repetir.
+5. Renderizar: `python -m universal.cli creation render <Id> -o out/<proyecto>/<nombre>.mp4 --profile draft|review|final`
+   (`--props datos.json` para cambiar el contenido). Varios formatos a la vez: `.\scripts\render-all.ps1 -Filtro Promo`.
+6. El render termina con el control de calidad y sus pruebas en `<nombre>-preuves/`: mirar la planche y los fotogramas.
+   Un negro, una pausa o un silencio buscado se declara: `--intended black,freeze,silence,no-audio`.
+7. Exportar: `.\scripts\ffmpeg\social-export.ps1 <vídeo>.mp4 -Plataforma instagram` (normaliza a -14 LUFS).
 8. Control de calidad: `.\scripts\control-calidad.ps1 out\<nombre>-instagram.mp4 -Proyecto "<nombre>" -Plataforma instagram`
    → corregir lo que salga en MEJORAR, luego retrospectiva y perfil (skill `motion-memoria`, parte B).
 
 ## 6. Assets
 
-- **Web / app que promocionar** → skill `playwright-capture` o `npx hyperframes capture <url>`.
+- **Web / app que promocionar** → skill `playwright-capture` o `python -m universal.cli hyperframes capture <url>`.
 - **Grabaciones** → `scripts/ffmpeg/prepare-footage.ps1` (recorte al formato + 30 fps).
 - **Audio** → sección 3 (ElevenLabs).
 - **Subtítulos** → `remotion-captions` (Remotion) o `embedded-captions` (HyperFrames).
@@ -96,6 +103,7 @@ Regla de oro: **toda animación depende del fotograma actual**. Nada de `setTime
 ## 7. Checklist de calidad (no entregar si falla un punto)
 
 - Hook legible en los **2 primeros segundos**, texto ≥ 5 % de la altura en móvil.
+- HyperFrames: siempre con `python -m universal.cli hyperframes <orden> <carpeta>` (`check`, `render`, `add <bloque> --dir <carpeta>`…), nunca `npx hyperframes`: sin eso descarga su propio navegador (129 MB) sin preguntar. `check` avisa también del primer fotograma vacío, de una última línea que no da tiempo a leer y del contraste. Corregir, no ignorar.
 - Texto fuera de las zonas tapadas (Reels/TikTok: 14 % arriba, 20 % abajo, 12 % derecha).
 - Ninguna animación lineal, entradas en stagger, salidas más rápidas que las entradas.
 - Nunca fondo plano: degradado animado + grano/viñeta.

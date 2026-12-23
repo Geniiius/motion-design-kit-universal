@@ -1,4 +1,9 @@
+import base64
+import contextlib
+import io
 import json
+import math
+import os
 import platform
 import re
 import shutil
@@ -6,12 +11,14 @@ import subprocess
 import tempfile
 import unittest
 from pathlib import Path
-from universal import fixtures
+from unittest import mock
+from universal import cli, fixtures, hyperframes, remotion
 from universal.catalog import load, search
 from universal.datos import decade_rates, facts, read_series
 from universal.engine import plan, read_spec
 from universal.inventory import inspect
 from universal.manifest import save, validate
+from universal.onboarding import PINS
 from universal.present import infographic, presentation
 from universal.render import dimensions, edit, render, run
 from universal.qc import check_srt, qc, still_windows
@@ -21,6 +28,7 @@ ROOT = Path(__file__).resolve().parents[1]
 DEMOS = ROOT / 'examples/universal'
 CSV = ROOT / 'examples/datos/co2_annmean_mlo.csv'
 GLB = ROOT / 'examples/modelos/RobotExpressive/RobotExpressive.glb'
+RUN = remotion._run  # the real one, kept before any test replaces it
 HAS_FF = bool(shutil.which('ffmpeg') and shutil.which('ffprobe'))
 CAPS = {'tools': {'blender': False, 'three_vrm': False}, 'engines': {k: True for k in ('ffmpeg-edit', 'html-deck', 'remotion-2d', 'remotion-3d')}}
 
@@ -204,7 +212,7 @@ class CatalogTests(unittest.TestCase):
         self.assertEqual({s['categorie'] for s in search(category='3d')}, {'3d'})
 
     def test_hyperframes_blocks_exist_at_pinned_version(self):
-        hf = load('hyperframes-0.8.164.json')
+        hf = load(f"hyperframes-{PINS['hyperframes']}.json")
         known = set(hf['blocks']) | set(hf['components'])
         for s in load('style-catalog.json')['styles']:
             self.assertLessEqual(set(s['blocs_hyperframes']), known, s['id'])
@@ -340,6 +348,216 @@ class RenderTests(unittest.TestCase):
             self.assertFalse(qc(a, expect={'width': 1920, 'height': 1080})['pass'])
 
 
+class CreationEngineTests(unittest.TestCase):
+    """The creation engine driven by the kit, with the engine itself replaced: what is prepared, kept, retried and emptied."""
+
+    def setUp(self):
+        box = tempfile.TemporaryDirectory()
+        self.addCleanup(box.cleanup)
+        self.root = Path(box.name)
+        self.template = self.root / 'template'
+        (self.template / 'src').mkdir(parents=True)
+        (self.template / 'src/index.ts').write_text('film', encoding='utf-8')
+        (self.template / 'public').mkdir()
+        (self.template / 'public/clip.mp4').write_bytes(b'media')
+        self.out = self.root / 'out/film.mp4'
+        self.calls, self.answers = [], []
+        for name, value in (('TEMPLATE', self.template), ('BUNDLES', self.template / 'node_modules/.cache/kit-bundles'),
+                            ('_run', self.engine), ('_ready', lambda: None)):
+            patch = mock.patch.object(remotion, name, value)
+            patch.start()
+            self.addCleanup(patch.stop)
+        # Before the cleanup of the test folder: the links go first
+        self.addCleanup(lambda: [remotion._discard(x) for x in remotion.BUNDLES.glob('*')] if remotion.BUNDLES.exists() else None)
+
+    def engine(self, args, tmp, stdout=None):
+        """Stands for the real engine: prepares a folder or writes an output, or fails as told in self.answers."""
+        self.calls.append((args, tmp))
+        (tmp / 'reste.bin').write_bytes(b'x')
+        done = subprocess.CompletedProcess(args, 0, '', '')
+        if args[0] == 'bundle':
+            site = Path(next(a for a in args if a.startswith('--out-dir=')).split('=', 1)[1])
+            (site / 'public').mkdir(parents=True)
+            (site / 'index.html').write_text('x', encoding='utf-8')
+            return done
+        if args[0] == 'compositions':
+            stdout.write('Film-Reel    30      1080x1920      90 (3.00 sec)\nAffiche              1080x1080      Still\n')
+            return done
+        if self.answers and (error := self.answers.pop(0)):
+            return subprocess.CompletedProcess(args, 1, '', error)
+        out = Path(args[3])
+        if '--sequence' in args:
+            out.mkdir()
+            for f in next(a for a in args if a.startswith('--frames=')).split('=')[1].split(','):
+                (out / f'element-{int(f):02d}.png').write_bytes(f.encode())
+        else:
+            out.write_bytes(b'video')
+        return done
+
+    def verbs(self):
+        return [a[0] for a, _ in self.calls]
+
+    def draw(self):
+        return remotion.render({}, 'Film-Reel', self.out, 'draft', props={})
+
+    def test_sources_are_prepared_once_and_again_when_they_change(self):
+        self.draw(), self.draw()
+        self.assertEqual(self.verbs(), ['bundle', 'render', 'render'])
+        self.assertEqual(self.calls[1][0][1], self.calls[2][0][1])
+        (self.template / 'src/index.ts').write_text('film modifié', encoding='utf-8')
+        self.draw()
+        self.assertEqual(self.verbs()[3:], ['bundle', 'render'])
+
+    def test_media_are_linked_and_survive_the_removal(self):
+        self.draw()
+        ready = Path(self.calls[-1][0][1])
+        self.assertEqual((ready / 'public/clip.mp4').read_bytes(), b'media')
+        (self.template / 'public/nouveau.wav').write_bytes(b'son')  # added after the preparation: no new preparation needed
+        self.assertTrue((ready / 'public/nouveau.wav').exists())
+        remotion._discard(ready)
+        self.assertFalse(ready.exists())
+        self.assertEqual((self.template / 'public/clip.mp4').read_bytes(), b'media')
+
+    def test_old_preparations_go_and_recent_ones_stay(self):
+        for i in range(5):
+            (self.template / 'src/index.ts').write_text(f'version {i}', encoding='utf-8')
+            self.draw()
+        self.assertEqual(len(list(remotion.BUNDLES.iterdir())), 5)  # a render under way may still read them
+        for x in remotion.BUNDLES.iterdir():
+            os.utime(x, (0, 0))
+        (self.template / 'src/index.ts').write_text('version 5', encoding='utf-8')
+        self.draw()
+        self.assertEqual(len(list(remotion.BUNDLES.iterdir())), remotion.KEPT_BUNDLES)
+        self.assertTrue((self.template / 'public/clip.mp4').exists())
+
+    def test_nothing_temporary_is_left_even_after_a_failure(self):
+        self.answers = ['panne'] * 2
+        with self.assertRaisesRegex(RuntimeError, 'panne'):
+            self.draw()
+        self.assertTrue(self.calls)
+        self.assertFalse([tmp for _, tmp in self.calls if tmp.exists()])
+
+    def test_network_cut_is_retried_as_is_and_a_gpu_failure_goes_to_software(self):
+        self.answers = ['net::ERR_NETWORK_CHANGED', 'net::ERR_NETWORK_CHANGED', None]
+        self.assertEqual(self.draw()['gl'], 'angle')
+        self.assertEqual(self.verbs().count('render'), 3)
+        self.calls.clear()
+        self.answers = ['WebGL context lost', None]
+        self.assertEqual(self.draw()['gl'], 'swangle')
+        self.assertEqual(self.verbs().count('render'), 2)
+
+    def test_a_failed_preparation_does_not_stop_the_render(self):
+        with mock.patch.object(remotion, '_run', lambda args, tmp: subprocess.CompletedProcess(args, 1, '', 'x') if args[0] == 'bundle' else self.engine(args, tmp)):
+            self.draw()
+        self.assertEqual(self.calls[-1][0][1], 'src/index.ts')
+
+    def test_moments_come_in_one_call_and_stay_inside_the_film(self):
+        images = remotion.stills('Film-Reel', [1, 0, 99], self.root / 'images')
+        self.assertEqual(self.verbs().count('render'), 1)
+        self.assertIn('--frames=0,30,89', self.calls[-1][0])
+        self.assertEqual([Path(x).name for x in images], ['Film-Reel-000.00s.png', 'Film-Reel-001.00s.png', 'Film-Reel-002.97s.png'])
+        self.assertEqual([Path(x).read_bytes() for x in images], [b'0', b'30', b'89'])
+        with self.assertRaisesRegex(ValueError, 'Film-Reel, Affiche'):
+            remotion.stills('Inconnu', [1], self.root / 'images')
+
+    def test_engine_runs_from_its_folder_with_its_own_temporary_folder(self):
+        seen = {}
+        with mock.patch.object(remotion.subprocess, 'run', lambda args, **kw: seen.update(kw)):
+            RUN(['compositions'], self.root)
+        self.assertEqual(Path(seen['cwd']), self.template)  # anywhere else, the engine downloads another browser
+        self.assertEqual({seen['env'][k] for k in ('TEMP', 'TMP', 'TMPDIR')}, {str(self.root)})
+
+    @unittest.skipUnless(HAS_FF, 'FFmpeg requis')
+    def test_command_blocks_on_a_defect_unless_it_is_intended(self):
+        def black(project, film, out, profile, props=None):
+            run(['ffmpeg', '-hide_banner', '-loglevel', 'error', '-y', '-f', 'lavfi', '-i', 'color=c=black:s=320x180:r=25:d=1.5', '-c:v', 'libx264', '-pix_fmt', 'yuv420p', out])
+            return {'output': str(out)}
+        with mock.patch.object(remotion, 'render', black), contextlib.redirect_stdout(io.StringIO()):
+            with self.assertRaises(SystemExit):
+                cli.main(['creation', 'render', 'Film-Reel', '-o', str(self.root / 'noir.mp4')])
+            cli.main(['creation', 'render', 'Film-Reel', '-o', str(self.root / 'noir.mp4'), '--intended', 'black,freeze'])
+
+
+class CreationTemplateTests(unittest.TestCase):
+    def test_every_frame_is_drawn_whole(self):
+        """Without this setting, a frame drawn after a jump can miss what has just entered the picture."""
+        self.assertIn('InfiniteCullRect: true', (ROOT / 'template/remotion.config.ts').read_text(encoding='utf-8'))
+        version = json.loads((ROOT / 'template/package.json').read_text(encoding='utf-8'))['dependencies']['remotion']
+        self.assertGreaterEqual(tuple(map(int, version.split('.'))), (4, 0, 543))  # first version that knows it
+
+    def test_personal_films_are_never_shared(self):
+        self.assertIn('template/src/proyectos/', (ROOT / '.gitignore').read_text(encoding='utf-8').splitlines())
+        pack = (ROOT / 'empaquetar.ps1').read_text(encoding='utf-8-sig')
+        self.assertIn('"template\\src\\proyectos"', pack)
+        self.assertRegex(pack, r"-match '[^']*template\\\\src\\\\proyectos")
+
+
+class HyperframesTests(unittest.TestCase):
+    """One way in: the pinned version, silent, with a browser that is already on the computer."""
+
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.engine, self.own = Path(tmp.name) / 'engine', Path(tmp.name) / 'own'
+        for patch in (mock.patch.object(hyperframes, 'ENGINE', self.engine), mock.patch.object(hyperframes, 'OWN', self.own), mock.patch.dict(os.environ)):
+            patch.start()
+            self.addCleanup(patch.stop)
+        for name in ('CI', 'HYPERFRAMES_BROWSER_PATH'):
+            os.environ.pop(name, None)
+
+    def put(self, place):
+        f = place / '1.0' / 'shell' / ('chrome-headless-shell' + ('.exe' if os.name == 'nt' else ''))
+        f.parent.mkdir(parents=True)
+        f.touch()
+        return f
+
+    def test_the_creation_engine_lends_its_browser(self):
+        own, engine = self.put(self.own), self.put(self.engine)
+        self.assertEqual(hyperframes.environment(['render'])['HYPERFRAMES_BROWSER_PATH'], str(engine))
+        engine.unlink()
+        self.assertEqual(hyperframes.browser(), own)
+
+    def test_without_a_browser_it_stops_instead_of_downloading_one(self):
+        self.assertFalse(Path(hyperframes.environment(['render'])['HYPERFRAMES_BROWSER_PATH']).exists())
+        self.assertNotIn('HYPERFRAMES_BROWSER_PATH', hyperframes.environment(['browser', 'ensure']))
+        with mock.patch.object(hyperframes, 'command', return_value=['x']), mock.patch.object(hyperframes.subprocess, 'run', return_value=mock.Mock(returncode=1)), \
+                contextlib.redirect_stderr(io.StringIO()) as said:
+            self.assertEqual(hyperframes.run(['render']), 1)
+        self.assertIn('129 Mo', said.getvalue())
+
+    def test_silent_and_no_helper_left_running(self):
+        env = hyperframes.environment(['check'])
+        self.assertEqual([env[k] for k in ('CI', 'HYPERFRAMES_NO_TELEMETRY', 'HYPERFRAMES_NO_UPDATE_CHECK', 'DO_NOT_TRACK')], ['1'] * 4)
+        self.assertNotIn('CI', hyperframes.environment(['render']))
+
+    def test_a_browser_chosen_by_the_person_is_kept(self):
+        self.put(self.engine)
+        os.environ['HYPERFRAMES_BROWSER_PATH'] = 'mine'
+        self.assertEqual(hyperframes.environment(['check'])['HYPERFRAMES_BROWSER_PATH'], 'mine')
+
+    @unittest.skipUnless(os.name == 'nt', 'npx is a .cmd file on Windows only')
+    def test_a_web_address_never_goes_through_the_windows_shell(self):
+        script = self.own / 'node_modules/npm/bin/npx-cli.js'
+        script.parent.mkdir(parents=True)
+        script.touch()
+        with mock.patch.object(hyperframes.shutil, 'which', side_effect=lambda name: str(self.own / f'{name}.cmd') if name == 'npx' else 'node.exe'):
+            self.assertEqual(hyperframes.command(['capture', 'https://example.com/?a=1&b=2']),
+                             ['node.exe', str(script), '--yes', f'hyperframes@{hyperframes.PIN}', 'capture', 'https://example.com/?a=1&b=2'])
+
+    def test_its_options_and_its_exit_code_pass_through(self):
+        for args in (['check', 'x', '--json'], ['--version']):
+            with mock.patch.object(hyperframes, 'run', return_value=3) as run, self.assertRaises(SystemExit) as stop:
+                cli.main(['hyperframes', *args])
+            run.assert_called_once_with(args)
+            self.assertEqual(stop.exception.code, 3)
+
+    def test_the_starter_names_the_same_version(self):
+        starter = remotion.ROOT / 'hyperframes-starter'
+        scripts = json.loads((starter / 'package.json').read_text(encoding='utf-8'))['scripts'].values()
+        self.assertTrue(all(f'hyperframes@{hyperframes.PIN} ' in s for s in scripts))
+        self.assertIn(f'/v{hyperframes.PIN}/', json.loads((starter / 'hyperframes.json').read_text(encoding='utf-8'))['registry'])
+
+
 class ElevenLabsTests(unittest.TestCase):
     ALIGN = {'characters': list('Hola, mi voz'), 'character_start_times_seconds': [i * .1 for i in range(12)], 'character_end_times_seconds': [(i + 1) * .1 for i in range(12)]}
 
@@ -395,6 +613,73 @@ class ElevenLabsTests(unittest.TestCase):
         marks = el.marks_from_response({'alignment': self.ALIGN}, 'Hola, mi voz', 'voz', 'm', 'es')
         self.assertNotIn('key', ' '.join(marks))
         self.assertEqual(marks['visemes_source'], 'letters')
+
+    @contextlib.contextmanager
+    def account(self, sharing, charge=None):
+        """A fake ElevenLabs account: the voice's library rate, the history before and after the call, the paid call."""
+        from universal import voice_elevenlabs as el
+        paid = []
+        old = {'history_item_id': 'old', 'request_id': 'r0', 'character_count_change_from': 0, 'character_count_change_to': 50}
+
+        def get(path):
+            if path.startswith('/v1/voices/'):
+                return {'name': 'Leo', 'category': 'professional', 'sharing': sharing}
+            new = {'history_item_id': 'new', 'request_id': 'r1', 'character_count_change_from': 50, 'character_count_change_to': 50 + (charge or 0)}
+            return {'history': ([new] if paid and charge else []) + [old]}
+
+        def request(text, voice_id, model):
+            paid.append(text)
+            return {'alignment': self.ALIGN, 'audio_base64': base64.b64encode(b'mp3').decode()}, str(len(text)), 'r1'
+
+        saved = el.CACHE, el._get, el._request, el._duration
+        with tempfile.TemporaryDirectory() as t:
+            el.CACHE, el._get, el._request, el._duration = Path(t) / 'cache', get, request, lambda p: 1.0
+            try:
+                yield el, paid, Path(t)
+            finally:
+                el.CACHE, el._get, el._request, el._duration = saved
+
+    def test_library_rate_is_in_the_estimate(self):
+        with self.account({'rate': 3.0, 'fiat_rate': 0.246125}) as (el, paid, t):
+            e = el.estimate('x' * 673, 'leo')
+            self.assertEqual((e['credits_per_character'], e['price_source']), (3.0, 'library-rate'))
+            self.assertEqual(e['credits'], math.ceil(673 * 3.0 * el.MARGIN))
+        with self.account(None) as (el, paid, t):
+            e = el.estimate('x' * 673, 'george')
+            self.assertEqual((e['credits'], e['price_source']), (math.ceil(673 * el.MARGIN), 'standard'))
+
+    def test_dollar_rate_gives_the_measured_bill(self):
+        # 2026-12-11, starter plan: 674 characters of a voice at fiat_rate 0.246125 cost 1,669 credits (674 + 995)
+        from universal import voice_elevenlabs as el
+        self.assertEqual(round(674 * (1 + 0.246125 * el.CREDITS_PER_DOLLAR / 1000)), 1669)
+
+    def test_credit_ceiling_refuses_before_the_paid_call(self):
+        with self.account({'rate': 3.0}) as (el, paid, t):
+            with self.assertRaises(el.ApprovalRequired):
+                el.synthesize('x' * 100, t / 'a.mp3', 'es', 'leo', approved=True, max_credits=150)
+            self.assertEqual(paid, [])
+
+    def test_no_paid_call_when_the_price_cannot_be_read(self):
+        with self.account(None) as (el, paid, t):
+            def broken(path):
+                raise RuntimeError('ElevenLabs a répondu 404')
+            el._get = broken
+            with self.assertRaises(RuntimeError):
+                el.synthesize('Hola', t / 'a.mp3', 'es', 'nadie', approved=True)
+            self.assertEqual(paid, [])
+
+    def test_real_charge_is_read_remembered_and_flagged(self):
+        with self.account({'rate': 2.0}, charge=30) as (el, paid, t):
+            marks = el.synthesize('Hola, mi voz', t / 'a.mp3', 'es', 'leo', approved=True, max_credits=26)
+            self.assertEqual(len(paid), 1)
+            self.assertEqual((marks['credits_estimated'], marks['credits_billed'], marks['credits_source']), (25, 30, 'history'))
+            self.assertEqual((marks['credits_billed_now'], marks['over_ceiling']), (30, 26))
+            e = el.estimate('Hola, mi voz', 'leo')  # measured on the account: 30 credits for 12 characters
+            self.assertEqual((e['credits_per_character'], e['price_source']), (2.5, 'measured'))
+            self.assertEqual(el.estimate('Hola, mi voz', 'leo', 'es')['credits'], 0)  # already in the cache
+            get = el._get
+            el._get = lambda p: {'name': 'Leo', 'sharing': {'rate': 4.0}} if p.startswith('/v1/voices/') else get(p)
+            self.assertEqual(el.estimate('Hola, mi voz', 'leo')['price_source'], 'library-rate')  # the owner changed the rate
 
 
 class NarrationTests(unittest.TestCase):

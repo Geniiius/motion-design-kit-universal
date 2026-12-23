@@ -1,5 +1,6 @@
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useCallback, useEffect, useMemo, useState } from "react";
 import { AbsoluteFill, Audio, CalculateMetadataFunction, cancelRender, continueRender, delayRender, staticFile, useVideoConfig } from "remotion";
+import { useThree } from "@react-three/fiber";
 import { ThreeCanvas } from "@remotion/three";
 import * as THREE from "three";
 import { GLTF, GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
@@ -39,7 +40,13 @@ export const calculateGlb: CalculateMetadataFunction<GlbProps> = ({ props }) => 
 
 const FUNDIDO = 0.25;
 
-const Modelo: React.FC<{ gltf: GLTF; t: number; clips: GlbProps["clips"]; amp: number; escala: number; altura: number }> = ({ gltf, t, clips, amp, escala, altura }) => {
+const Modelo: React.FC<{ gltf: GLTF; t: number; clips: GlbProps["clips"]; amp: number; escala: number; altura: number; alDibujar: () => void }> = ({ gltf, t, clips, amp, escala, altura, alDibujar }) => {
+  // El modelo llega cuando la escena ya se ha dibujado sin él: hay que volver a dibujarla antes de permitir la captura.
+  const advance = useThree((s) => s.advance);
+  useEffect(() => {
+    advance(performance.now());
+    alDibujar();
+  }, [advance, alDibujar]);
   const { mixer, acciones, cabeza, cuerpos } = useMemo(() => {
     const mx = new THREE.AnimationMixer(gltf.scene);
     const ac = new Map(gltf.animations.map((a) => [a.name, mx.clipAction(a)]));
@@ -83,17 +90,10 @@ export const PersonajeGLB: React.FC<GlbProps> = ({ modelo, duracion, clips, voz,
   const { vertical } = medida(width, height);
   const [gltf, setGltf] = useState<GLTF | null>(null);
   const [espera] = useState(() => delayRender(`Cargando ${modelo}`));
+  const alDibujar = useCallback(() => continueRender(espera), [espera]);
   useEffect(() => {
-    new GLTFLoader().load(
-      staticFile(modelo),
-      (g) => {
-        setGltf(g);
-        continueRender(espera);
-      },
-      undefined,
-      (e) => cancelRender(e instanceof Error ? e : new Error(String(e))),
-    );
-  }, [modelo, espera]);
+    new GLTFLoader().load(staticFile(modelo), setGltf, undefined, (e) => cancelRender(e instanceof Error ? e : new Error(String(e))));
+  }, [modelo]);
   const k = vertical ? 1.5 : 1;
   const tomas = [
     { t: 0, pos: [-2.2, 1, 9.2 * k] as [number, number, number], mira: [0, 0.05, 0] as [number, number, number], fov: 28 },
@@ -106,7 +106,7 @@ export const PersonajeGLB: React.FC<GlbProps> = ({ modelo, duracion, clips, voz,
         <Camara t={t} tomas={tomas} />
         <Entorno />
         <SetEstudio />
-        {gltf ? <Modelo gltf={gltf} t={t} clips={clips} amp={envolvente[Math.floor(t * 30)] ?? 0} escala={escala} altura={altura} /> : null}
+        {gltf ? <Modelo gltf={gltf} t={t} clips={clips} amp={envolvente[Math.floor(t * 30)] ?? 0} escala={escala} altura={altura} alDibujar={alDibujar} /> : null}
       </ThreeCanvas>
       <Subtitulo words={words} color={tema.estudio.sub} apagado="rgba(255,255,255,0.45)" fondo={tema.estudio.subFondo} />
       <Acabado vineta={0.07} grano={0.03} />

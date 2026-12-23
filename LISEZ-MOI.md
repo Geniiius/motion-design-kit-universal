@@ -80,7 +80,7 @@ Le même message existe en espagnol et en anglais dans `PROMPT-INSTALACION.txt`.
 | Effets autour d'une personne | Optionnel | 450 Mo | Texte derrière la tête, recadrage qui suit le visage |
 | Styles de films | Optionnel | 400 Mo | Films écrits en code dans 66 styles |
 | Interfaces animées | Optionnel | 370 Mo | Démonstrations d'interface |
-| HyperFrames, contrôle de design | Optionnel | variable, 20 Mo | Blocs prêts à l'emploi, relecture des pages |
+| HyperFrames, contrôle de design | Optionnel | 115 Mo, 20 Mo | Blocs prêts à l'emploi, relecture des pages |
 | Blender, Git, uv | Optionnel | outils de l'ordinateur | Rendu 3D d'une mascotte, démonstrations, installation plus rapide |
 
 Si vous voulez seulement monter et travailler des vidéos que vous avez déjà, vous pouvez refuser le moteur de création : le bilan le notera comme votre choix, pas comme une panne. Une option refusée aujourd'hui peut être ajoutée plus tard, il suffit de la demander.
@@ -146,7 +146,7 @@ Vous pouvez aussi le dire directement : « retiens que ma marque utilise le vert
 ## 5. Voix et sons
 
 - **Gratuit, sur votre ordinateur :** vos propres fichiers, la voix de Windows, ou la voix off gratuite du kit (français, espagnol, anglais) si vous avez accepté cette option. Une seule voix française existe : écoutez-la avant de la garder.
-- **Payant, avec ElevenLabs :** voix, musique et bruitages. Chaque appel consomme vos crédits, et Claude vous demande un « oui » **à chaque fois**.
+- **Payant, avec ElevenLabs :** voix, musique et bruitages. Chaque appel consomme vos crédits, et Claude vous demande un « oui » **à chaque fois**. Avant de demander, il lit le vrai prix de la voix : une voix de la bibliothèque ElevenLabs peut coûter deux à trois fois plus par caractère, et le chiffre que vous acceptez le comprend. Juste après l’appel, il lit ce que votre compte a vraiment payé.
 
 ---
 

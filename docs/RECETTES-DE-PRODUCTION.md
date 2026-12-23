@@ -87,10 +87,15 @@ python -m universal.cli voice --provider kokoro --language fr --text "Bonjour" -
 L'option pèse environ 550 Mo. Avec l'option des sous-titres automatiques (`setup apply --approve captions`, 345 Mo), les mots gardent leur vrai minutage.
 
 ## Une voix dans une autre langue (payant)
+D'abord le prix, gratuit : une voix de la bibliothèque peut coûter deux à trois fois plus par caractère.
 ```bash
-python -m universal.cli voice --provider elevenlabs --approve --voice-id <id> --text "Bonjour" --language fr -o out/voix.mp3 --srt out/voix.srt
+python -m universal.cli voice-cost --voice-id <id> --voice-id <autre-id> --text "Bonjour" --language fr
 ```
-Sans `--approve`, rien n'est envoyé. Un même texte n'est jamais facturé deux fois. Démos FR et ES : `python tests/demos_tous.py review personnage-fr explainer-es --accord`.
+Le « oui » se demande avec ce chiffre, qui part ensuite dans `--max-credits` : l'appel est refusé si l'estimation le dépasse.
+```bash
+python -m universal.cli voice --provider elevenlabs --approve --max-credits <chiffre accordé> --voice-id <id> --text "Bonjour" --language fr -o out/voix.mp3 --srt out/voix.srt
+```
+Le résultat donne `credits_billed_now`, lu dans l'historique du compte juste après l'appel. Sans `--approve`, rien n'est envoyé. Un même texte n'est jamais facturé deux fois. Démos FR et ES : `python tests/demos_tous.py review personnage-fr explainer-es --accord`.
 
 ## Rejouer tous les démonstrateurs
 ```bash

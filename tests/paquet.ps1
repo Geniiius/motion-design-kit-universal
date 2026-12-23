@@ -3,8 +3,9 @@
   Écrit docs\preuves\extras.json. Aucune écriture hors du dossier temporaire et de ce fichier.
     powershell -ExecutionPolicy Bypass -File tests\paquet.ps1 -Termes "mot1|mot2"
   -Termes : mots qui ne doivent apparaître nulle part dans le paquet.
+  -SansTelechargement : le navigateur du moteur de création (131 Mo) est copié depuis ce kit au lieu d'être retéléchargé.
 #>
-param([string]$Termes = "", [string]$Temp = "")
+param([string]$Termes = "", [string]$Temp = "", [switch]$SansTelechargement)
 $ErrorActionPreference = "Continue"
 $Kit = Split-Path $PSScriptRoot -Parent
 $base = if ($Temp) { $Temp } else { Join-Path $env:TEMP "mdk-paquet" }
@@ -38,7 +39,7 @@ if (-not $racine) {
   exit 1
 }
 $noms = Get-ChildItem $racine -Recurse -Force | ForEach-Object { $_.FullName.Substring($racine.Length + 1) }
-$perso = $noms | Where-Object { $_ -match '^(perfil|proyectos)(\\|$)|node_modules|\.git(\\|$)|\.venv|\.source|kokoro-v1|voices-v1|whisper-base|instruments\\|^kit-state\.json$|^kit\.config\.local\.json$|^logs(\\|$)' }
+$perso = $noms | Where-Object { $_ -match '^(perfil|proyectos|template\\src\\proyectos|\.agents|\.codex|\.claude\\worktrees)(\\|$)|(^|\\)settings\.local\.json$|node_modules|\.git(\\|$)|\.venv|\.source|kokoro-v1|voices-v1|whisper-base|instruments\\|^kit-state\.json$|^kit\.config\.local\.json$|^logs(\\|$)' }
 Note "Pas de perfil, de projets, de node_modules, de .git, d'état ni de journal" (-not $perso) "$($noms.Count) entrées"
 $lisibles = Get-ChildItem $racine -Recurse -File -Force | Where-Object { $_.Extension -in ".md", ".json", ".ps1", ".mjs", ".py", ".ts", ".tsx", ".txt", ".html", ".js", ".sh", ".bat" -and $_.Name -ne "package-lock.json" }
 $cles = $lisibles | Select-String -Pattern 'sk_[a-zA-Z0-9]{20,}|xi-api-key"?\s*[:=]\s*"?[a-zA-Z0-9]{10,}' -List
@@ -59,11 +60,17 @@ $debut = (python -m universal.cli start | Out-String | ConvertFrom-Json)
 Note "Premier lancement reconnu : moteur de création proposé, pas installé" ($debut.phase -eq "first-launch" -and $debut.to_approve.required -contains "engine-remotion" -and -not (Test-Path template\node_modules)) "phase $($debut.phase), à accepter : $($debut.to_approve.required -join ', ')"
 $refusInstall = (python -m universal.cli setup apply 2>&1 | Out-String)
 Note "Rien ne s'installe sans accord nommé" ($refusInstall -match "sans accord" -and -not (Test-Path template\node_modules)) "setup apply sans --approve est refusé"
+if ($SansTelechargement) {
+  Push-Location template
+  npm ci --prefer-offline --no-fund --no-audit 2>&1 | Out-Null
+  Pop-Location
+  Copy-Item (Join-Path $Kit "template\node_modules\.remotion") template\node_modules\.remotion -Recurse
+}
 $install = (powershell -NoProfile -ExecutionPolicy Bypass -File .\instalar.ps1 -SinElevenLabs -Idioma fr -Aprobar "engine-remotion,prompt-motion,design-check" 2>&1 | Out-String)
 $codeInstall = $LASTEXITCODE
 $apres = & $empreinte
 $echecs = ([regex]::Matches($install, "(?m)^\s+FAILED")).Count
-Note "instalar.ps1 sur le paquet extrait : trois éléments acceptés, installés, vérifiés" ($codeInstall -eq 0 -and $echecs -eq 0) "$([int]$sw.Elapsed.TotalSeconds) s, code $codeInstall, $echecs FAILED. $(($install -split "`n" | Where-Object { $_ -match '^\s+FAILED' } | Select-Object -First 3) -join ' ')"
+Note "instalar.ps1 sur le paquet extrait : trois éléments acceptés, installés, vérifiés" ($codeInstall -eq 0 -and $echecs -eq 0) "$([int]$sw.Elapsed.TotalSeconds) s, code $codeInstall, $echecs FAILED.$(if ($SansTelechargement) { ' Navigateur du moteur copié depuis ce kit, non retéléchargé.' }) $(($install -split "`n" | Where-Object { $_ -match '^\s+FAILED' } | Select-Object -First 3) -join ' ')"
 Note "Deux vidéos d'essai faites pendant la vérification" ((Test-Path out\essai-installation\essai-montage.mp4) -and (Test-Path out\essai-installation\essai-creation.mp4)) "out\essai-installation"
 $etat = (python -m universal.cli start | Out-String | ConvertFrom-Json)
 Note "Après la vérification complète, le kit se dit prêt sans rien relancer" ($etat.phase -eq "ready") "phase $($etat.phase), verdict $($etat.verdict)"
@@ -96,7 +103,7 @@ python -m universal.cli film-style still examples\film-style\riso-pain 5 --profi
 Note "Moteur des styles depuis le paquet" ($LASTEXITCODE -eq 0 -and (Test-Path out\riso\t_5.0.jpg)) "npm ci puis une image du film Risograph"
 $refusDl = (python -m universal.cli modules install voice-model 2>&1 | Out-String)
 Note "Pas de téléchargement sans accord" ($refusDl -match "approve-download" -and -not (Test-Path modules\opuscar\core\tts\kokoro-v1.0.onnx)) "le modèle de voix demande --approve-download"
-$unit = (python -m unittest discover -s tests -p "test_*.py" 2>&1 | Out-String)
+$unit = (python tests\tout.py 2>&1 | Out-String)
 Note "Tests unitaires depuis le paquet" ($unit -match "(?m)^OK") (($unit -split "`n" | Where-Object { $_ -match "^Ran " }) -join " ")
 Pop-Location
 
@@ -114,9 +121,9 @@ $reseau = Get-ChildItem (Join-Path $Kit "template\src") -Recurse -File | Select-
 Note "Compositions sans police ni média réseau (lecture du code)" (-not $reseau) $(if ($reseau) { ($reseau | Select-Object -First 3 | ForEach-Object { $_.Filename }) -join ", " } else { "template\src" })
 
 Push-Location $Kit
-$unitKit = (python -m unittest discover -s tests -p "test_*.py" 2>&1 | Out-String)
+$unitKit = (python tests\tout.py 2>&1 | Out-String)
 Pop-Location
 $ligne = ($unitKit -split "`n" | Where-Object { $_ -match "^Ran " }) -join ""
-$sortie = [ordered]@{ unit = "**$(if ($unitKit -match '(?m)^OK') { 'PASS' } else { 'FAIL' })** : $($ligne.Trim()), via ``python -m unittest discover -s tests -p ""test_*.py""``."; install = $lignes }
+$sortie = [ordered]@{ unit = "**$(if ($unitKit -match '(?m)^OK') { 'PASS' } else { 'FAIL' })** : $($ligne.Trim()), via ``python tests/tout.py`` ($(Get-Date -Format yyyy-MM-dd))."; install = $lignes }
 [IO.File]::WriteAllText((Join-Path $Kit "docs\preuves\extras.json"), ($sortie | ConvertTo-Json -Depth 4), (New-Object Text.UTF8Encoding $false))
 if (Test-Path $base) { Remove-Item $base -Recurse -Force -ErrorAction SilentlyContinue }

@@ -18,9 +18,9 @@ $tmp = Join-Path $env:TEMP "Motion-Design-Kit-Universal"
 if (Test-Path $tmp) { Remove-Item $tmp -Recurse -Force }
 
 # Por nombre (en cualquier nivel) y por ruta exacta. Lo que tú creas (perfil, proyectos, medios, salidas) no se reparte.
-$porNombre = @("node_modules", "out", "frames", "renders", "workspaces", ".remotion", ".git", ".hyperframes", "__pycache__", "dist", "vendors", ".venv", ".source", ".release")
-$personales = @("perfil", "proyectos", "template\public\universal", "template\public\footage", "template\public\captures", "modules\models", "modules\opuscar\core\audio\instruments", "logs") | ForEach-Object { Join-Path $Kit $_ }
-$archivos = @("*.log", "*.pyc", ".env", ".env.*", "kokoro-v1.0.onnx", "voices-v1.0.bin", "*.hdr", "kit-state.json", "kit.config.local.json")
+$porNombre = @("node_modules", "out", "frames", "renders", "workspaces", ".remotion", ".git", ".hyperframes", "__pycache__", "dist", "vendors", ".venv", ".source", ".release", ".agents", ".codex")
+$personales = @("perfil", "proyectos", "template\src\proyectos", "template\public\universal", "template\public\footage", "template\public\captures", ".claude\worktrees", "modules\models", "modules\opuscar\core\audio\instruments", "logs") | ForEach-Object { Join-Path $Kit $_ }
+$archivos = @("*.log", "*.pyc", ".env", ".env.*", "kokoro-v1.0.onnx", "voices-v1.0.bin", "*.hdr", "kit-state.json", "kit.config.local.json", "settings.local.json")
 robocopy $Kit $tmp /E /XD @($porNombre + $personales) /XF $archivos /NFL /NDL /NJH /NJS /NP | Out-Null
 if ($LASTEXITCODE -ge 8) { throw "Error al copiar los archivos (robocopy $LASTEXITCODE)" }
 
@@ -33,7 +33,7 @@ Get-ChildItem (Join-Path $tmp "modules\opuscar\core\assets\polyhaven") -Force -E
 Get-ChildItem (Join-Path $tmp "docs\preuves") -Recurse -File -Filter *.mp4 -ErrorAction SilentlyContinue | Remove-Item -Force
 
 # Control final
-$prohibido = Get-ChildItem $tmp -Recurse -Force | Where-Object { $_.FullName.Substring($tmp.Length + 1) -match '^(perfil|proyectos|logs)(\\|$)|^kit-state\.json$|^kit\.config\.local\.json$' }
+$prohibido = Get-ChildItem $tmp -Recurse -Force | Where-Object { $_.FullName.Substring($tmp.Length + 1) -match '^(perfil|proyectos|logs|template\\src\\proyectos|\.agents|\.codex|\.claude\\worktrees)(\\|$)|(^|\\)settings\.local\.json$|^kit-state\.json$|^kit\.config\.local\.json$' }
 if ($prohibido) { Remove-Item $tmp -Recurse -Force; throw "Contenido personal en el paquete: $($prohibido[0].FullName)" }
 $clave = Get-ChildItem $tmp -Recurse -File -Include *.md, *.json, *.ps1, *.mjs, *.py, *.ts, *.tsx, *.txt, *.html, *.js | Select-String -Pattern 'sk_[a-zA-Z0-9]{20,}' -List
 if ($clave) { Remove-Item $tmp -Recurse -Force; throw "Posible API key en: $($clave[0].Path)" }

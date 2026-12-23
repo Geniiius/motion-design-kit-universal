@@ -1,4 +1,4 @@
-"""CLI: python -m universal.cli <start|setup|repair|uninstall|updates|logs|doctor|route|validate|run|workflows|inventory|catalog|qc|contact-sheet|voice|fixtures|plan|render|present|infographic|film|character3d|modules|effects|film-style|transcribe|design-check>"""
+"""CLI: python -m universal.cli <start|setup|repair|uninstall|updates|logs|doctor|route|validate|run|workflows|inventory|catalog|qc|contact-sheet|voice|voice-cost|fixtures|plan|render|present|infographic|film|creation|hyperframes|character3d|modules|effects|film-style|transcribe|design-check>"""
 from __future__ import annotations
 import argparse
 import json
@@ -15,6 +15,10 @@ def main(argv=None):
     if hasattr(sys.stdout, 'reconfigure'):
         sys.stdout.reconfigure(encoding='utf-8')
         sys.stderr.reconfigure(encoding='utf-8')
+    argv = sys.argv[1:] if argv is None else list(argv)
+    if argv[:1] == ['hyperframes']:  # its options are its own: nothing is read here
+        from . import hyperframes
+        raise SystemExit(hyperframes.run(argv[1:] or ['--help']))
     ap = argparse.ArgumentParser(description='Motion Design Kit Universal Studio, local d’abord')
     sub = ap.add_subparsers(dest='command', required=True)
     sub.add_parser('doctor', help='diagnostic complet de la machine et du kit, en lecture seule')
@@ -75,6 +79,13 @@ def main(argv=None):
     t.add_argument('--provider', choices=['local', 'kokoro', 'elevenlabs'], default='local')
     t.add_argument('--voice-id', help='elevenlabs ou kokoro : identifiant de la voix')
     t.add_argument('--approve', action='store_true', help='elevenlabs : autorise cet appel payant')
+    t.add_argument('--max-credits', type=int, help='elevenlabs : chiffre accordé, en crédits ; l’appel est refusé si l’estimation le dépasse (voir voice-cost)')
+    vc = sub.add_parser('voice-cost', help='elevenlabs, gratuit : crédits que coûterait ce texte avec chaque voix, tarif de la bibliothèque compris')
+    vc.add_argument('--voice-id', action='append', required=True, help='répétable, pour comparer plusieurs voix')
+    vt = vc.add_mutually_exclusive_group(required=True)
+    vt.add_argument('--text')
+    vt.add_argument('--text-file', type=Path)
+    vc.add_argument('--language', help='avec la langue, une phrase déjà en cache compte 0')
     sub.add_parser('fixtures', help='médias de test synthétiques, sans droits de tiers')
     wf = sub.add_parser('workflows', help='traitements disponibles pour une vidéo fournie')
     wf.add_argument('--language', choices=['fr', 'es', 'en'], default='fr')
@@ -135,6 +146,20 @@ def main(argv=None):
     fd = fs_sub.add_parser('demo', help='source de la démo du style, au commit audité, à lire seulement')
     fd.add_argument('style')
     fs_sub.add_parser('assets3d', help='textures et modèles Poly Haven (CC0), au commit audité')
+    cr = sub.add_parser('creation', help='films du moteur de création : liste, images à regarder, rendu suivi du contrôle')
+    cr_sub = cr.add_subparsers(dest='action', required=True)
+    cr_sub.add_parser('list', help='films du modèle et des projets de template/src/proyectos')
+    for action in ('still', 'render'):
+        ca = cr_sub.add_parser(action)
+        ca.add_argument('film', help='identifiant donné par « creation list »')
+        ca.add_argument('--output', '-o', required=True, type=Path, help='still : dossier des images ; render : fichier vidéo')
+        ca.add_argument('--props', type=Path, help='réglages du film, en JSON')
+        ca.add_argument('--profile', choices=['draft', 'review', 'final', '4k'], default='review' if action == 'still' else 'draft')
+        if action == 'still':
+            ca.add_argument('--at', required=True, help='secondes séparées par des virgules : toutes les images sortent en une fois')
+        else:
+            ca.add_argument('--intended', default='', help='ce qui est voulu dans le film et ne doit pas bloquer le contrôle : black, freeze, silence, no-audio, abrupt-end')
+    sub.add_parser('hyperframes', help='HyperFrames à la version fixée, avec le navigateur du moteur de création : check <dossier>, render <dossier>, add <bloc> --dir <dossier>…')
     dc = sub.add_parser('design-check', help='contrôle de design d’une page HTML : conseille, ne bloque pas')
     dc.add_argument('page', type=Path)
     tr = sub.add_parser('transcribe', help='minutage des mots, hors ligne')
@@ -261,13 +286,19 @@ def main(argv=None):
             from . import voice_elevenlabs
             if not args.voice_id:
                 raise ValueError('--voice-id requis avec elevenlabs')
-            marks = voice_elevenlabs.synthesize(args.text, args.output, args.language, args.voice_id, approved=args.approve)
+            marks = voice_elevenlabs.synthesize(args.text, args.output, args.language, args.voice_id, approved=args.approve, max_credits=args.max_credits)
         else:
             marks = synthesize(args.text, args.output, args.language)
         args.output.with_suffix('.json').write_text(json.dumps(marks, ensure_ascii=False, indent=1), encoding='utf-8')
         if args.srt:
             to_srt(marks['words'], args.srt)
-        return show({k: marks.get(k) for k in ('voice', 'culture', 'language_match', 'timing', 'duration', 'chars_billed_now')} | {'words': len(marks['words']), 'visemes': len(marks['visemes'])})
+        shown = {k: marks.get(k) for k in ('voice', 'culture', 'language_match', 'timing', 'duration', 'chars_billed_now')}
+        shown |= {k: marks[k] for k in ('credits_billed_now', 'credits_source', 'over_ceiling') if k in marks}
+        return show(shown | {'words': len(marks['words']), 'visemes': len(marks['visemes'])})
+    if args.command == 'voice-cost':
+        from . import voice_elevenlabs
+        text = args.text if args.text is not None else args.text_file.read_text(encoding='utf-8').strip()
+        return show([voice_elevenlabs.estimate(text, v, args.language) for v in args.voice_id])
     if args.command == 'modules':
         from . import modules
         if args.action == 'status':
@@ -304,6 +335,21 @@ def main(argv=None):
         if args.action == 'demo':
             return print(fm.demo(args.style))
         return print(fm.assets3d())
+    if args.command == 'creation':
+        from . import remotion
+        if args.action == 'list':
+            return show(remotion.compositions())
+        props = json.loads(args.props.read_text(encoding='utf-8')) if args.props else {}
+        if args.action == 'still':
+            return show(remotion.stills(args.film, [float(x) for x in args.at.split(',') if x.strip()], args.output, args.profile, props))
+        from .qc import qc as checker
+        result = remotion.render({}, args.film, args.output, args.profile, props=props)
+        intended = [{'type': x.strip(), 'reason': 'voulu'} for x in args.intended.split(',') if x.strip()]
+        result['qc'] = checker(args.output, args.output.parent / f'{args.output.stem}-preuves', exceptions=intended, audio_target=None)
+        show(result)
+        if not result['qc']['pass']:
+            raise SystemExit(1)
+        return None
     if args.command == 'design-check':
         from .design_check import check
         return show(check(args.page))

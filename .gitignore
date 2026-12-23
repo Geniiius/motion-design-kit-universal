@@ -16,6 +16,8 @@ modules/three-studio/dist/
 examples/medios/*
 !examples/medios/logo-demo.png
 template/public/universal/
+# Proyectos de la persona en el motor de creación: su código es suyo
+template/src/proyectos/
 .remotion/
 .hyperframes/
 perfil/
@@ -41,3 +43,7 @@ logs/
 # Copies faites pour d'autres assistants : le kit est fait pour Claude Code, rien de cela ne se partage
 .agents/
 .codex/
+
+# Claude Code : copies de travail des autres sessions, réglages de la personne
+.claude/worktrees/
+.claude/settings.local.json

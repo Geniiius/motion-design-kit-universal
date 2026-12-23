@@ -19,9 +19,10 @@ python -m universal.cli voice --text "..." --language en -o out/voz.wav --srt ou
 Escribe `out/voz.json` con palabras y visemas. **En este momento la voz local depende de las voces de Windows**: mira `doctor` → `voices_local`.
 Si el idioma no está, `language_match` sale en falso: dilo. Otro idioma: voz aportada por el usuario, o ElevenLabs tras un «sí» a esa llamada:
 ```bash
-python -m universal.cli voice --provider elevenlabs --approve --voice-id <id> --text "..." --language fr -o out/voz.mp3 --srt out/voz.srt
+python -m universal.cli voice-cost --voice-id <id> --text "..." --language fr
+python -m universal.cli voice --provider elevenlabs --approve --max-credits <cifra aprobada> --voice-id <id> --text "..." --language fr -o out/voz.mp3 --srt out/voz.srt
 ```
-Sin `--approve` no se envía nada. El mismo texto no se paga dos veces (`out/cache-voix`). Elige una voz con `verified_languages` para ese idioma. Con ElevenLabs la boca sigue las letras cronometradas, no fonemas: dilo si se pide más precisión.
+Pide el «sí» con la cifra de `voice-cost` (gratis, incluye la tarifa de la voz en la biblioteca) y pásala a `--max-credits`. Al terminar, di el cargo real (`credits_billed_now`). Sin `--approve` no se envía nada. El mismo texto no se paga dos veces (`out/cache-voix`). Elige una voz con `verified_languages` para ese idioma. Con ElevenLabs la boca sigue las letras cronometradas, no fonemas: dilo si se pide más precisión.
 
 **Gratis en FR, ES y EN**, tras descargar el modelo con su acuerdo: `python -m universal.cli voice --provider kokoro --language fr --text "..." -o out/voz.wav --srt out/voz.srt`. El texto escrito manda; la transcripción local solo da los tiempos, con unos 0,2 s de margen. La boca sigue las letras. Que el usuario escuche la voz: solo hay una francesa.
 

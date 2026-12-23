@@ -5,7 +5,7 @@ description: "Crear vídeos de motion design con el estilo de prompt-motion.com 
 
 # Estilo Prompt Motion
 
-Motor y ejemplos: `Motion-Design-Kit/prompt-motion/` (ver su `LEEME.md`).
+Motor y ejemplos: `prompt-motion/` (ver su `LEEME.md`).
 
 ## Método (innegociable)
 
@@ -15,7 +15,7 @@ Motor y ejemplos: `Motion-Design-Kit/prompt-motion/` (ver su `LEEME.md`).
    veces = suma de un spring por cambio. Overshoot mínimo (`snappy`), `pop` solo para un clic.
 3. **Rejilla de tempo**: elegir un BPM (a menudo 120 → 1 tiempo = 0,5 s). Pasa algo **en cada
    tiempo**. Con música (generada con la skill `music` de ElevenLabs o propia): analizar el beat
-   (`npx hyperframes beats` o `analyze_song.py` de `claude-motion-design`) y empezar en un tiempo fuerte.
+   (`python -m universal.cli hyperframes beats <canción>` o `analyze_song.py` de `claude-motion-design`) y empezar en un tiempo fuerte.
 4. **Una sola forma que nunca corta** cuando sea posible: se transforma (tamaño, radio, color)
    mientras su contenido cambia con un desenfoque corto (0,15 s).
 5. **Bucle**: el último fotograma = el primero.

@@ -41,15 +41,16 @@ proyecto: leer `src/` entero primero, localizar el tema (o crearlo) y corregir l
 de las reglas antes de añadir nada.
 
 ### Paso 2 — Preparación
-En el kit: usar `template/` (ya instalado). Proyecto nuevo desde cero:
-```bash
-npm install remotion @remotion/cli react react-dom
-# opcional: @remotion/transitions @remotion/motion-blur @remotion/google-fonts
+En el kit todo está instalado en `template/`: no crear otro proyecto ni instalar nada. Cada película propia es una carpeta
+`template/src/proyectos/<proyecto>/`, y aparece sola gracias a su `registro.tsx`:
+```tsx
+export const Registro: React.FC = () => (
+  <Composition id="Marca-Reel" component={Marca} durationInFrames={450} fps={30} width={1080} height={1920} />
+);
 ```
-Copiar `assets/theme.ts` de esta skill a `src/theme.ts` y ajustar la paleta a la marca.
-Estructura: `src/index.ts` (registerRoot) → `src/Root.tsx` (Composition, duración/fps/tamaño)
-→ `src/scenes/*.tsx` → `src/components/*.tsx`. Los assets van en `public/` y se cargan con
-`staticFile()`.
+Al lado: `index.tsx` (la película), `tema.ts` (copiar `assets/theme.ts` de esta skill y ajustar la paleta a la marca) y las
+escenas. Se reutiliza lo de `src/components/` y `src/universal/`. Los medios van en `public/universal/<proyecto>/` y se cargan
+con `staticFile()`.
 
 ### Paso 3 — Construcción
 Leer `references/motion-patterns.md` para los componentes reutilizables (fondo animado,
@@ -61,17 +62,19 @@ Ritmo de escena: IMPACTO → pausa (15–20 frames quietos) → construcción �
 moverse en los primeros 15 frames. Nunca más de 90 frames sin un elemento visual nuevo.
 
 ### Paso 4 — Render
+Desde la raíz del kit:
 ```bash
-npx remotion render src/index.ts <IdComposicion> out/video.mp4 --codec h264 --crf 17
+python -m universal.cli creation render <IdComposicion> -o out/<proyecto>/video.mp4 --profile final
 ```
-Remotion necesita Chromium. Si la descarga automática falla, ejecutar
-`npx remotion browser ensure` o indicar uno con `--browser-executable=<ruta>`.
+El kit prepara el proyecto una sola vez, limpia los temporales y termina con el control de calidad. No llamar a `npx remotion`
+directamente: vuelve a copiar todos los medios en cada llamada y, fuera de `template/`, descarga otro navegador.
 
 ### Paso 5 — VERIFICAR (obligatorio, nunca saltarlo)
 Extraer fotogramas en los momentos clave y revisar cada uno visualmente:
 ```bash
-npx remotion still <IdComposicion> out/check_45.png --frame=45 --scale=0.4
+python -m universal.cli creation still <IdComposicion> --at 0.5,1.5,4,9 -o out/<proyecto>/cuadros
 ```
+Todas las imágenes salen en una sola llamada: pedirlas juntas, no una a una.
 Con el MP4 terminado (verifica también la codificación):
 ```bash
 ffmpeg -v error -ss 1.5 -i out/video.mp4 -frames:v 1 check_1.png

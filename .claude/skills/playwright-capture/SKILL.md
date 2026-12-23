@@ -19,7 +19,7 @@ npm run capture -- https://ejemplo.com --format reel --name landing --scroll 6
   `.\scripts\ffmpeg\prepare-footage.ps1 public\captures\landing-reel-scroll.webm -Formato reel`
   → `media: "footage/landing-reel-scroll-reel.mp4"` en las props de una escena `Promo`.
 
-Alternativa HyperFrames: `npx hyperframes capture <url>`.
+Alternativa HyperFrames: `python -m universal.cli hyperframes capture <url>`.
 
 ## Usar una captura de página completa en Remotion
 

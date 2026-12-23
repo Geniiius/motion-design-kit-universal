@@ -3,13 +3,13 @@
  "statuts": {
   "demontre": "rendu dans ce kit, preuve dans docs/preuves",
   "recette": "moteur et méthode présents, pas d'échantillon dédié",
-  "bloc-hf": "bloc HyperFrames 0.8.164 existant, non rendu ici",
+  "bloc-hf": "bloc HyperFrames 0.10.36 existant, non rendu ici",
   "externe": "exige des assets ou un logiciel absents"
  },
  "provenance": [
   "Motion-Design-Kit",
   "cblain100-prog/motion-design-claude-code@a89fc54 (MIT)",
-  "heygen-com/hyperframes@v0.8.164 (Apache-2.0)"
+  "heygen-com/hyperframes@v0.10.36 (Apache-2.0)"
  ],
  "styles": [
   {
@@ -42,7 +42,7 @@
     "yt-prism-title",
     "glass-shard-title"
    ],
-   "source": "Motion Design Kit, patterns adaptés de cblain100-prog/motion-design-claude-code (MIT), blocs HeyGen HyperFrames 0.8.164 (Apache-2.0)",
+   "source": "Motion Design Kit, patterns adaptés de cblain100-prog/motion-design-claude-code (MIT), blocs HeyGen HyperFrames 0.10.36 (Apache-2.0)",
    "licence": "MIT / Apache-2.0"
   },
   {
@@ -73,7 +73,7 @@
     "canopy-part-title",
     "lt-clean-bar"
    ],
-   "source": "Motion Design Kit, patterns adaptés de cblain100-prog/motion-design-claude-code (MIT), blocs HeyGen HyperFrames 0.8.164 (Apache-2.0)",
+   "source": "Motion Design Kit, patterns adaptés de cblain100-prog/motion-design-claude-code (MIT), blocs HeyGen HyperFrames 0.10.36 (Apache-2.0)",
    "licence": "MIT / Apache-2.0"
   },
   {
@@ -105,7 +105,7 @@
     "flash-through-white",
     "rack-focus"
    ],
-   "source": "Motion Design Kit, patterns adaptés de cblain100-prog/motion-design-claude-code (MIT), blocs HeyGen HyperFrames 0.8.164 (Apache-2.0)",
+   "source": "Motion Design Kit, patterns adaptés de cblain100-prog/motion-design-claude-code (MIT), blocs HeyGen HyperFrames 0.10.36 (Apache-2.0)",
    "licence": "MIT / Apache-2.0"
   },
   {
@@ -136,7 +136,7 @@
     "hw-write-title",
     "editorial-flash-overlay"
    ],
-   "source": "Motion Design Kit, patterns adaptés de cblain100-prog/motion-design-claude-code (MIT), blocs HeyGen HyperFrames 0.8.164 (Apache-2.0)",
+   "source": "Motion Design Kit, patterns adaptés de cblain100-prog/motion-design-claude-code (MIT), blocs HeyGen HyperFrames 0.10.36 (Apache-2.0)",
    "licence": "MIT / Apache-2.0"
   },
   {
@@ -167,7 +167,7 @@
     "camcorder-hud",
     "glitch"
    ],
-   "source": "Motion Design Kit, patterns adaptés de cblain100-prog/motion-design-claude-code (MIT), blocs HeyGen HyperFrames 0.8.164 (Apache-2.0)",
+   "source": "Motion Design Kit, patterns adaptés de cblain100-prog/motion-design-claude-code (MIT), blocs HeyGen HyperFrames 0.10.36 (Apache-2.0)",
    "licence": "MIT / Apache-2.0"
   },
   {
@@ -225,7 +225,7 @@
     "blob",
     "stripes"
    ],
-   "source": "Motion Design Kit, patterns adaptés de cblain100-prog/motion-design-claude-code (MIT), blocs HeyGen HyperFrames 0.8.164 (Apache-2.0)",
+   "source": "Motion Design Kit, patterns adaptés de cblain100-prog/motion-design-claude-code (MIT), blocs HeyGen HyperFrames 0.10.36 (Apache-2.0)",
    "licence": "MIT / Apache-2.0"
   },
   {
@@ -256,7 +256,7 @@
    "blocs_hyperframes": [
     "gallery-tunnel"
    ],
-   "source": "Motion Design Kit, patterns adaptés de cblain100-prog/motion-design-claude-code (MIT), blocs HeyGen HyperFrames 0.8.164 (Apache-2.0)",
+   "source": "Motion Design Kit, patterns adaptés de cblain100-prog/motion-design-claude-code (MIT), blocs HeyGen HyperFrames 0.10.36 (Apache-2.0)",
    "licence": "MIT / Apache-2.0"
   },
   {
@@ -287,7 +287,7 @@
     "hw-frame",
     "hw-path-text"
    ],
-   "source": "Motion Design Kit, patterns adaptés de cblain100-prog/motion-design-claude-code (MIT), blocs HeyGen HyperFrames 0.8.164 (Apache-2.0)",
+   "source": "Motion Design Kit, patterns adaptés de cblain100-prog/motion-design-claude-code (MIT), blocs HeyGen HyperFrames 0.10.36 (Apache-2.0)",
    "licence": "MIT / Apache-2.0"
   },
   {
@@ -316,7 +316,7 @@
    "blocs_hyperframes": [
     "data-chart"
    ],
-   "source": "Motion Design Kit, patterns adaptés de cblain100-prog/motion-design-claude-code (MIT), blocs HeyGen HyperFrames 0.8.164 (Apache-2.0)",
+   "source": "Motion Design Kit, patterns adaptés de cblain100-prog/motion-design-claude-code (MIT), blocs HeyGen HyperFrames 0.10.36 (Apache-2.0)",
    "licence": "MIT / Apache-2.0"
   },
   {
@@ -345,7 +345,7 @@
    "blocs_hyperframes": [
     "mk-line-graph"
    ],
-   "source": "Motion Design Kit, patterns adaptés de cblain100-prog/motion-design-claude-code (MIT), blocs HeyGen HyperFrames 0.8.164 (Apache-2.0)",
+   "source": "Motion Design Kit, patterns adaptés de cblain100-prog/motion-design-claude-code (MIT), blocs HeyGen HyperFrames 0.10.36 (Apache-2.0)",
    "licence": "MIT / Apache-2.0"
   },
   {
@@ -377,7 +377,7 @@
     "flowchart-vertical",
     "hw-pipeline"
    ],
-   "source": "Motion Design Kit, patterns adaptés de cblain100-prog/motion-design-claude-code (MIT), blocs HeyGen HyperFrames 0.8.164 (Apache-2.0)",
+   "source": "Motion Design Kit, patterns adaptés de cblain100-prog/motion-design-claude-code (MIT), blocs HeyGen HyperFrames 0.10.36 (Apache-2.0)",
    "licence": "MIT / Apache-2.0"
   },
   {
@@ -439,7 +439,7 @@
     "heatmap",
     "mk-progress-stat"
    ],
-   "source": "Motion Design Kit, patterns adaptés de cblain100-prog/motion-design-claude-code (MIT), blocs HeyGen HyperFrames 0.8.164 (Apache-2.0)",
+   "source": "Motion Design Kit, patterns adaptés de cblain100-prog/motion-design-claude-code (MIT), blocs HeyGen HyperFrames 0.10.36 (Apache-2.0)",
    "licence": "MIT / Apache-2.0"
   },
   {
@@ -471,7 +471,7 @@
     "spain-map",
     "nyc-paris-flight"
    ],
-   "source": "Motion Design Kit, patterns adaptés de cblain100-prog/motion-design-claude-code (MIT), blocs HeyGen HyperFrames 0.8.164 (Apache-2.0)",
+   "source": "Motion Design Kit, patterns adaptés de cblain100-prog/motion-design-claude-code (MIT), blocs HeyGen HyperFrames 0.10.36 (Apache-2.0)",
    "licence": "MIT / Apache-2.0"
   },
   {
@@ -528,7 +528,7 @@
    "blocs_hyperframes": [
     "camera-dolly-zoom"
    ],
-   "source": "Motion Design Kit, patterns adaptés de cblain100-prog/motion-design-claude-code (MIT), blocs HeyGen HyperFrames 0.8.164 (Apache-2.0)",
+   "source": "Motion Design Kit, patterns adaptés de cblain100-prog/motion-design-claude-code (MIT), blocs HeyGen HyperFrames 0.10.36 (Apache-2.0)",
    "licence": "MIT / Apache-2.0"
   },
   {
@@ -558,7 +558,7 @@
    "blocs_hyperframes": [
     "cuboid-carousel"
    ],
-   "source": "Motion Design Kit, patterns adaptés de cblain100-prog/motion-design-claude-code (MIT), blocs HeyGen HyperFrames 0.8.164 (Apache-2.0)",
+   "source": "Motion Design Kit, patterns adaptés de cblain100-prog/motion-design-claude-code (MIT), blocs HeyGen HyperFrames 0.10.36 (Apache-2.0)",
    "licence": "MIT / Apache-2.0"
   },
   {
@@ -589,7 +589,7 @@
    "blocs_hyperframes": [
     "hologram"
    ],
-   "source": "Motion Design Kit, patterns adaptés de cblain100-prog/motion-design-claude-code (MIT), blocs HeyGen HyperFrames 0.8.164 (Apache-2.0)",
+   "source": "Motion Design Kit, patterns adaptés de cblain100-prog/motion-design-claude-code (MIT), blocs HeyGen HyperFrames 0.10.36 (Apache-2.0)",
    "licence": "MIT / Apache-2.0"
   },
   {
@@ -619,7 +619,7 @@
     "lt-neon-border",
     "thin-film"
    ],
-   "source": "Motion Design Kit, patterns adaptés de cblain100-prog/motion-design-claude-code (MIT), blocs HeyGen HyperFrames 0.8.164 (Apache-2.0)",
+   "source": "Motion Design Kit, patterns adaptés de cblain100-prog/motion-design-claude-code (MIT), blocs HeyGen HyperFrames 0.10.36 (Apache-2.0)",
    "licence": "MIT / Apache-2.0"
   },
   {
@@ -650,7 +650,7 @@
     "ios26-liquid-glass",
     "vfx-liquid-glass"
    ],
-   "source": "Motion Design Kit, patterns adaptés de cblain100-prog/motion-design-claude-code (MIT), blocs HeyGen HyperFrames 0.8.164 (Apache-2.0)",
+   "source": "Motion Design Kit, patterns adaptés de cblain100-prog/motion-design-claude-code (MIT), blocs HeyGen HyperFrames 0.10.36 (Apache-2.0)",
    "licence": "MIT / Apache-2.0"
   },
   {
@@ -680,7 +680,7 @@
    "blocs_hyperframes": [
     "liquid-glass-widgets"
    ],
-   "source": "Motion Design Kit, patterns adaptés de cblain100-prog/motion-design-claude-code (MIT), blocs HeyGen HyperFrames 0.8.164 (Apache-2.0)",
+   "source": "Motion Design Kit, patterns adaptés de cblain100-prog/motion-design-claude-code (MIT), blocs HeyGen HyperFrames 0.10.36 (Apache-2.0)",
    "licence": "MIT / Apache-2.0"
   },
   {
@@ -713,7 +713,7 @@
     "app-showcase",
     "code-typing"
    ],
-   "source": "Motion Design Kit, patterns adaptés de cblain100-prog/motion-design-claude-code (MIT), blocs HeyGen HyperFrames 0.8.164 (Apache-2.0)",
+   "source": "Motion Design Kit, patterns adaptés de cblain100-prog/motion-design-claude-code (MIT), blocs HeyGen HyperFrames 0.10.36 (Apache-2.0)",
    "licence": "MIT / Apache-2.0"
   },
   {
@@ -744,7 +744,7 @@
     "instagram-follow",
     "tiktok-follow"
    ],
-   "source": "Motion Design Kit, patterns adaptés de cblain100-prog/motion-design-claude-code (MIT), blocs HeyGen HyperFrames 0.8.164 (Apache-2.0)",
+   "source": "Motion Design Kit, patterns adaptés de cblain100-prog/motion-design-claude-code (MIT), blocs HeyGen HyperFrames 0.10.36 (Apache-2.0)",
    "licence": "MIT / Apache-2.0"
   },
   {
@@ -775,7 +775,7 @@
     "app-showcase",
     "logo-outro"
    ],
-   "source": "Motion Design Kit, patterns adaptés de cblain100-prog/motion-design-claude-code (MIT), blocs HeyGen HyperFrames 0.8.164 (Apache-2.0)",
+   "source": "Motion Design Kit, patterns adaptés de cblain100-prog/motion-design-claude-code (MIT), blocs HeyGen HyperFrames 0.10.36 (Apache-2.0)",
    "licence": "MIT / Apache-2.0"
   },
   {
@@ -807,7 +807,7 @@
     "extruded-logo",
     "yt-logo-intro"
    ],
-   "source": "Motion Design Kit, patterns adaptés de cblain100-prog/motion-design-claude-code (MIT), blocs HeyGen HyperFrames 0.8.164 (Apache-2.0)",
+   "source": "Motion Design Kit, patterns adaptés de cblain100-prog/motion-design-claude-code (MIT), blocs HeyGen HyperFrames 0.10.36 (Apache-2.0)",
    "licence": "MIT / Apache-2.0"
   },
   {
@@ -841,7 +841,7 @@
     "yt-lower-third",
     "lower-third-bild"
    ],
-   "source": "Motion Design Kit, patterns adaptés de cblain100-prog/motion-design-claude-code (MIT), blocs HeyGen HyperFrames 0.8.164 (Apache-2.0)",
+   "source": "Motion Design Kit, patterns adaptés de cblain100-prog/motion-design-claude-code (MIT), blocs HeyGen HyperFrames 0.10.36 (Apache-2.0)",
    "licence": "MIT / Apache-2.0"
   },
   {
@@ -956,7 +956,7 @@
    "blocs_hyperframes": [
     "product-turntable"
    ],
-   "source": "Motion Design Kit, patterns adaptés de cblain100-prog/motion-design-claude-code (MIT), blocs HeyGen HyperFrames 0.8.164 (Apache-2.0)",
+   "source": "Motion Design Kit, patterns adaptés de cblain100-prog/motion-design-claude-code (MIT), blocs HeyGen HyperFrames 0.10.36 (Apache-2.0)",
    "licence": "MIT / Apache-2.0"
   },
   {
@@ -1042,7 +1042,7 @@
     "camera-dolly-zoom",
     "frost-sequence-camera-orbit"
    ],
-   "source": "Motion Design Kit, patterns adaptés de cblain100-prog/motion-design-claude-code (MIT), blocs HeyGen HyperFrames 0.8.164 (Apache-2.0)",
+   "source": "Motion Design Kit, patterns adaptés de cblain100-prog/motion-design-claude-code (MIT), blocs HeyGen HyperFrames 0.10.36 (Apache-2.0)",
    "licence": "MIT / Apache-2.0"
   },
   {
@@ -1071,7 +1071,7 @@
    "blocs_hyperframes": [
     "exploded-stack"
    ],
-   "source": "Motion Design Kit, patterns adaptés de cblain100-prog/motion-design-claude-code (MIT), blocs HeyGen HyperFrames 0.8.164 (Apache-2.0)",
+   "source": "Motion Design Kit, patterns adaptés de cblain100-prog/motion-design-claude-code (MIT), blocs HeyGen HyperFrames 0.10.36 (Apache-2.0)",
    "licence": "MIT / Apache-2.0"
   },
   {
@@ -1102,7 +1102,7 @@
     "ripples",
     "nebula"
    ],
-   "source": "Motion Design Kit, patterns adaptés de cblain100-prog/motion-design-claude-code (MIT), blocs HeyGen HyperFrames 0.8.164 (Apache-2.0)",
+   "source": "Motion Design Kit, patterns adaptés de cblain100-prog/motion-design-claude-code (MIT), blocs HeyGen HyperFrames 0.10.36 (Apache-2.0)",
    "licence": "MIT / Apache-2.0"
   },
   {
@@ -1134,7 +1134,7 @@
     "lens-flare",
     "vfx-anamorphic-flare"
    ],
-   "source": "Motion Design Kit, patterns adaptés de cblain100-prog/motion-design-claude-code (MIT), blocs HeyGen HyperFrames 0.8.164 (Apache-2.0)",
+   "source": "Motion Design Kit, patterns adaptés de cblain100-prog/motion-design-claude-code (MIT), blocs HeyGen HyperFrames 0.10.36 (Apache-2.0)",
    "licence": "MIT / Apache-2.0"
   },
   {
@@ -1165,7 +1165,7 @@
     "light-leak",
     "godrays"
    ],
-   "source": "Motion Design Kit, patterns adaptés de cblain100-prog/motion-design-claude-code (MIT), blocs HeyGen HyperFrames 0.8.164 (Apache-2.0)",
+   "source": "Motion Design Kit, patterns adaptés de cblain100-prog/motion-design-claude-code (MIT), blocs HeyGen HyperFrames 0.10.36 (Apache-2.0)",
    "licence": "MIT / Apache-2.0"
   },
   {
@@ -1197,7 +1197,7 @@
     "code-typing",
     "notes-reveal"
    ],
-   "source": "Motion Design Kit, patterns adaptés de cblain100-prog/motion-design-claude-code (MIT), blocs HeyGen HyperFrames 0.8.164 (Apache-2.0)",
+   "source": "Motion Design Kit, patterns adaptés de cblain100-prog/motion-design-claude-code (MIT), blocs HeyGen HyperFrames 0.10.36 (Apache-2.0)",
    "licence": "MIT / Apache-2.0"
   },
   {
@@ -1227,7 +1227,7 @@
    "blocs_hyperframes": [
     "lt-clean-bar"
    ],
-   "source": "Motion Design Kit, patterns adaptés de cblain100-prog/motion-design-claude-code (MIT), blocs HeyGen HyperFrames 0.8.164 (Apache-2.0)",
+   "source": "Motion Design Kit, patterns adaptés de cblain100-prog/motion-design-claude-code (MIT), blocs HeyGen HyperFrames 0.10.36 (Apache-2.0)",
    "licence": "MIT / Apache-2.0"
   },
   {
@@ -1285,7 +1285,7 @@
    "blocs_hyperframes": [
     "freeze-frame-dressing"
    ],
-   "source": "Motion Design Kit, patterns adaptés de cblain100-prog/motion-design-claude-code (MIT), blocs HeyGen HyperFrames 0.8.164 (Apache-2.0)",
+   "source": "Motion Design Kit, patterns adaptés de cblain100-prog/motion-design-claude-code (MIT), blocs HeyGen HyperFrames 0.10.36 (Apache-2.0)",
    "licence": "MIT / Apache-2.0"
   },
   {
@@ -1370,7 +1370,7 @@
     "beat-freeze-cut",
     "waveform"
    ],
-   "source": "Motion Design Kit, patterns adaptés de cblain100-prog/motion-design-claude-code (MIT), blocs HeyGen HyperFrames 0.8.164 (Apache-2.0)",
+   "source": "Motion Design Kit, patterns adaptés de cblain100-prog/motion-design-claude-code (MIT), blocs HeyGen HyperFrames 0.10.36 (Apache-2.0)",
    "licence": "MIT / Apache-2.0"
   },
   {

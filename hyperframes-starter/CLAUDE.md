@@ -36,6 +36,10 @@ The domain skills (`/hyperframes-core`, `/hyperframes-animation`, `/hyperframes-
 
 ## Commands
 
+> **Inside the Motion Design Kit**, run every command from the kit's folder as `python -m universal.cli hyperframes <command> <project folder>`
+> (for example `python -m universal.cli hyperframes check hyperframes-starter`) instead of `npm run …` or `npx hyperframes …`.
+> Same tool at the pinned version, without telemetry. Called bare, it downloads a browser of its own (129 MB) without asking.
+
 ```bash
 npm run dev          # human-operated foreground preview (blocks until stopped)
 npx hyperframes preview --background  # agent-safe persistent Studio preview

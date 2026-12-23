@@ -37,7 +37,7 @@ This is a small independent project: expect a first answer within about a week.
 
 - **Commands on your computer.** The kit runs commands through Claude Code. Keep Claude Code's permission prompts on and read them.
 - **Computer tools come in their latest version.** Python, Node.js, FFmpeg, Git, uv and Blender are installed through winget or Homebrew in the latest version their publisher ships, and minimum versions are checked afterwards. This path is covered by tests with stand-ins but has not been executed for real yet.
-- **HyperFrames dependencies.** HyperFrames is fetched by `npx` at a fixed version, but npm resolves its own dependencies at install time.
+- **HyperFrames dependencies.** HyperFrames is fetched by `npx` at a fixed version, but npm resolves its own dependencies at install time. The kit runs it with the browser of the creation engine; called bare, without the kit, it downloads its own (129 MB) at first use.
 - **CDN.** `hyperframes-starter` loads GSAP from a CDN.
 - **Unpinned global skills.** The optional installer flag `-ConSkillsTerceros` copies third-party skills into your global `~/.claude/skills` from repositories that are not pinned. It is off by default.
 - **Headless browser.** Rendering uses a headless Chromium on local files.

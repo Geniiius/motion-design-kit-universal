@@ -8,25 +8,28 @@ PASS : exécuté et vérifié. PARTIAL : la route est juste et quelque chose a t
 
 ## Tests unitaires
 
-**PASS** : Ran 218 tests in 155.647s, via `python -m unittest discover -s tests -p "test_*.py"` (2026-11-17).
+**PASS** : Ran 241 tests in 146s, via `python tests/tout.py` (2026-12-23).
 
 ## Non-régression des moteurs
 
 | Test | Statut | Détail |
 |---|---|---|
-| TypeScript du modèle Remotion | **PASS** | 21 s  |
-| Compositions listées | **PASS** | 37 compositions |
+| TypeScript du modèle Remotion | **PASS** | 10 s  |
+| Compositions listées | **PASS** | 44 compositions |
 | Versions Remotion cohérentes | **PASS** | All packages have the correct version. |
 | npm audit (production) | **PASS** | {'info': 0, 'low': 0, 'moderate': 0, 'high': 0, 'critical': 0, 'total': 0} |
-| Modèle 2D existant : Promo-Landscape | **PASS** | 12 s |
-| Modèle 2D existant : Kinetic-Reel | **PASS** | 13 s |
-| Modèle 2D existant : Showcase-Landscape | **PASS** | 13 s |
-| Vidéo 2D existante rendue : Logo-Square | **PASS** | 17 s, yuv420p, QC OK |
-| Repli CPU pour la 3D (swangle) | **PASS** | 15 s |
-| Prompt Motion : rendu | **PASS** | 6 s |
-| HyperFrames 0.8.164 : check du starter | **PASS** | 28 s, sortie 0 |
-| HyperFrames : bloc du registre fixé (data-chart) | **PASS** | 5 s, compositions/data-chart.html créé |
-| HyperFrames : rendu du starter | **PASS** | 45 s, MP4 créé |
+| Modèle 2D existant : Promo-Landscape | **PASS** | 15 s |
+| Modèle 2D existant : Kinetic-Reel | **PASS** | 4 s |
+| Modèle 2D existant : Showcase-Landscape | **PASS** | 5 s |
+| Vidéo 2D existante rendue : Logo-Square | **PASS** | 10 s, yuv420p, QC OK |
+| Personnage 3D présent dès la première image de chaque onglet | **PASS** | 6 images sur 6 |
+| Dessin qui entre dans le cadre, juste après une image où il était dehors | **PASS** | présent avec le réglage du kit, absent sans lui |
+| Repli CPU pour la 3D (swangle) | **PASS** | 22 s |
+| Prompt Motion : rendu | **PASS** | 5 s |
+| HyperFrames 0.10.36 : check du starter | **PASS** | 11 s, sortie 0 |
+| HyperFrames : bloc du registre fixé (data-chart) | **PASS** | 4 s, compositions/data-chart.html créé |
+| HyperFrames : rendu du starter | **PASS** | 35 s, MP4 créé |
+| HyperFrames : navigateur du kit, aucun téléchargé | **PASS** | celui du moteur de création |
 
 ## Démonstrateurs
 
@@ -110,21 +113,21 @@ Vidéo fournie : à la première mesure, 22 justes sur 23 et **une fausse sans l
 
 ## Vidéo fournie : les traitements, exécutés pour de vrai
 
-Vidéo d'essai : 17.8 s, 1920x1080, une voix française de synthèse locale. Là où le kit attend un lecteur, le script joue Claude.
+Vidéo d'essai : 17.7 s, 1920x1080, une voix française de synthèse locale. Là où le kit attend un lecteur, le script joue Claude.
 
 | Cas | Demande | Attendu | Obtenu | Statut |
 |---|---|---|---|---|
-| logo | Ajoute mon logo à cette vidéo | 17.8 s, entière, avec le logo | t-logo.mp4 17.8 s 640x360 ; médias entiers, dans l'ordre | **PASS** |
-| silences | Enlève les silences de ma vidéo | plus courte, la durée annoncée tenue | t-silences.mp4 10.3 s 640x360 · Silences : 4 coupes, 7.5 s retirées sur 17.8 s. | **PASS** |
-| vertical | Mets ma vidéo au format TikTok | 360x640, entière ; sans visage, image gardée sur fond flou | t-vertical.mp4 17.8 s 360x640 · Recadrage : aucun visage suivi de façon fiable, l'image entière est gardée sur un fond flou. | **PASS** |
-| vertical, centre | Mets ma vidéo au format TikTok (coupe au centre choisie) | 360x640 | t-vertical.mp4 17.8 s 360x640 · Recadrage : coupe au centre. | **PASS** |
+| logo | Ajoute mon logo à cette vidéo | 17.7 s, entière, avec le logo | t-logo.mp4 17.7 s 640x360 ; médias entiers, dans l'ordre | **PASS** |
+| silences | Enlève les silences de ma vidéo | plus courte, la durée annoncée tenue | t-silences.mp4 10.3 s 640x360 · Silences : 4 coupes, 7.5 s retirées sur 17.7 s. | **PASS** |
+| vertical | Mets ma vidéo au format TikTok | 360x640, entière ; sans visage, image gardée sur fond flou | t-vertical.mp4 17.7 s 360x640 · Recadrage : aucun visage suivi de façon fiable, l'image entière est gardée sur un fond flou. | **PASS** |
+| vertical, centre | Mets ma vidéo au format TikTok (coupe au centre choisie) | 360x640 | t-vertical.mp4 17.7 s 360x640 · Recadrage : coupe au centre. | **PASS** |
 | rien à changer | Enlève les silences de ma vidéo (vidéo sans silence) | « unchanged », aucun fichier écrit | unchanged, 0 fichier · Silences : aucun silence notable trouvé, la vidéo reste telle quelle. | **PASS** |
 | demande floue | Ça fait pas assez pro, améliore | refus : rien n'est livré au hasard | refusée | **PASS** |
-| sous-titres | Ajoute des sous-titres à ma vidéo | arrêt pour relecture, puis incrustés | t-sous-titres.mp4 17.8 s 640x360 ; deux arrêts avant ; transcrit : Bonjour et bienvenue dans cette vidéo. / Aujourd'hui, je vous montre / comment préparer un bon café. / Merci d'avoir regardé et à bientôt. · Sous-titres : fr, incrustés dans l'image. | **PASS** |
+| sous-titres | Ajoute des sous-titres à ma vidéo | arrêt pour relecture, puis incrustés | t-sous-titres.mp4 17.7 s 640x360 ; deux arrêts avant ; transcrit : Bonjour et bienvenue dans cette vidéo. / Aujourd'hui, je vous montre / comment préparer un bon café. / Merci d'avoir regardé et à bientôt. · Sous-titres : fr, incrustés dans l'image. | **PASS** |
 | traductions | Sous-titre ma vidéo en anglais et en espagnol | arrêt tant que les traductions manquent, puis une vidéo par langue | t-traduction-en.mp4, t-traduction-es.mp4 ; traduction écrite par le script · Sous-titres : en, es, incrustés dans l'image. | **PASS** |
 | extraits | Fais 3 extraits courts de cette vidéo pour Instagram | arrêt pour le choix, puis 3 fichiers verticaux | t-extraits-1.mp4 3.8 s 360x640 ; t-extraits-2.mp4 3.3 s 360x640 ; t-extraits-3.mp4 3.4 s 360x640 · Extraits : 3 coupés sur des fins de mots. Recadrage : aucun visage suivi de façon fiable, l'image entière est gardée sur un fond flou. | **PASS** |
 | chapitres | Écris les chapitres de cette vidéo pour YouTube | arrêt pour la lecture, puis un texte, aucune vidéo réencodée | t-chapitres.chapitres.txt ; 0 vidéo · Chapitres : 3 écrits dans t-chapitres.chapitres.txt, à coller dans la description de la vidéo. | **PASS** |
-| chaîne complète | Enlève les silences, ajoute des sous-titres et mets-la en vertical pour TikTok | trois traitements, un seul fichier vertical, plus court | t-tout.mp4 10.3 s 360x640 · Silences : 4 coupes, 7.5 s retirées sur 17.8 s. Recadrage : aucun visage suivi de façon fiable, l'image entière est gardée sur un fond flou. Sous-titres : 1 passage(s) se lisent vite parce que la personne parle vite. Condenser le texte de t-tout.fr.srt si la lecture gêne. Sous-titres : fr, incrustés dans l'image. | **PASS** |
+| chaîne complète | Enlève les silences, ajoute des sous-titres et mets-la en vertical pour TikTok | trois traitements, un seul fichier vertical, plus court | t-tout.mp4 10.3 s 360x640 · Silences : 4 coupes, 7.5 s retirées sur 17.7 s. Recadrage : aucun visage suivi de façon fiable, l'image entière est gardée sur un fond flou. Sous-titres : 1 passage(s) se lisent vite parce que la personne parle vite. Condenser le texte de t-tout.fr.srt si la lecture gêne. Sous-titres : fr, incrustés dans l'image. | **PASS** |
 | vidéo de 20 minutes | Enlève les silences de ma vidéo (343 silences) | livrée, image et son de même durée | t-longue.mp4 596.8 s 320x180 ; écart image-son 0.085 s · Silences : 343 coupes, 603.3 s retirées sur 1200.0 s. | **PASS** |
 
 Images des sous-titres, de la traduction, de la chaîne complète et d'un extrait : [traitements/planche.jpg](preuves/traitements/planche.jpg).
@@ -135,25 +138,25 @@ Avant ce travail, ces demandes sortaient toutes une vidéo de 3,5 s déclarée l
 
 ## Assistant : détection, premier lancement, vérification, réparation, désinstallation
 
-Exécuté le 2026-11-10 sur : Windows 11, AMD64 · processeur Intel Core de PC portable (12 cœurs, 16 fils) · plus de 32 Go · graphique Intel intégré ; petite carte NVIDIA (4,0 Go) · espace disque suffisant.
+Exécuté le 2026-12-23 sur : Windows 11, AMD64 · processeur Intel Core de PC portable (12 cœurs, 16 fils) · plus de 32 Go · graphique Intel intégré ; petite carte NVIDIA (4,0 Go) · espace disque suffisant.
 
 | Essai | Statut | Détail |
 |---|---|---|
-| Machine mesurée | **PASS** | Windows 11, AMD64 · processeur Intel Core de PC portable (12 cœurs, 16 fils) · plus de 32 Go · graphique Intel intégré ; petite carte NVIDIA (4,0 Go) · espace disque suffisant · 16.3 s |
+| Machine mesurée | **PASS** | Windows 11, AMD64 · processeur Intel Core de PC portable (12 cœurs, 16 fils) · plus de 32 Go · graphique Intel intégré ; petite carte NVIDIA (4,0 Go) · espace disque suffisant · 6.3 s |
 | Logiciels et versions lus | **PASS** | python 3.14.4, node 24.14.1, npm 11.11.0, ffmpeg 9.0.2, git 2.55.0, uv 0.12.10, blender 5.2.3 · gestionnaire : winget |
 | Conflits signalés | **PASS** | aucun sur cette machine |
 | Encodeurs matériels essayés pour de vrai | **PASS** | h264_nvenc : échoue, h264_qsv : fonctionne, h264_amf : échoue |
 | Premier lancement : ce qui est déjà installé est reconnu | **PASS** | 15 éléments déjà là sur 15, 0 à proposer, 0 à faire à la main |
 | Demander à installer ce qui est déjà là ne refait rien | **PASS** | 15 éléments, tous laissés tels quels |
-| Vérification complète | **PASS** | READY en 104 s : 17 READY, 0 WARNING, 0 FAILED, 0 OPTIONAL |
-| Essai vidéo : montage | **PASS** | vidéo de 3.0 s faite et contrôlée en 5 s · essai-montage.mp4 640x360 |
-| Essai vidéo : création | **PASS** | vidéo de 3.2 s faite et contrôlée en 48 s · essai-creation.mp4 540x960 |
-| Kit déjà configuré : contrôle de santé sans rien relancer | **PASS** | phase ready en 0.16 s, 12 usages prêts |
+| Vérification complète | **PASS** | READY en 46 s : 17 READY, 0 WARNING, 0 FAILED, 0 OPTIONAL |
+| Essai vidéo : montage | **PASS** | vidéo de 3.0 s faite et contrôlée en 4 s · essai-montage.mp4 640x360 |
+| Essai vidéo : création | **PASS** | vidéo de 3.2 s faite et contrôlée en 14 s · essai-creation.mp4 540x960 |
+| Kit déjà configuré : contrôle de santé sans rien relancer | **PASS** | phase ready en 0.09 s, 12 usages prêts |
 | Diagnostic de réparation | **PASS** | 0 élément(s) à réparer ; rien n'est réparé sans accord |
-| Désinstallation : liste seule | **PASS** | 8 groupes, 2388 Mo ; jamais supprimés : perfil, out ; hors du kit : 3 élément(s) listés |
-| Comparaison des versions, sans rien mettre à jour | **PASS** | 12 versions fixées comparées le 2026-11-10 ; plus récentes : remotion 4.0.540 → 4.0.542 (corrective); three 0.180.0 → 0.187.0 (majeure); react 19.1.0 → 19.3.1 (mineure); playwright 1.64.1 → 1.65.0 (mineure); playwright-core 1.64.1 → 1.65.0 (mineure); impeccable 4.8.0 → 4.8.2 (corrective); hyperframes 0.8.164 → 0.9.30 (majeure); mediapipe 1.2.0 → 1.2.2 (corrective) |
-| Journal et état sans donnée sensible | **PASS** | 2 fichier(s) de journal lus : ni dossier personnel, ni nom d'utilisateur, ni clé |
-| Blender 5.2.3 trouvé hors du PATH, mascotte rendue | **PASS** | 2.0 s, 960x540, en 273 s |
+| Désinstallation : liste seule | **PASS** | 8 groupes, 3129 Mo ; jamais supprimés : perfil, out ; hors du kit : 3 élément(s) listés |
+| Comparaison des versions, sans rien mettre à jour | **PASS** | 12 versions fixées comparées le 2026-12-23 ; plus récentes : remotion 4.0.550 → 4.0.551 (corrective); three 0.180.0 → 0.188.0 (majeure); playwright 1.64.1 → 1.66.1 (mineure); playwright-core 1.64.1 → 1.66.1 (mineure); impeccable 4.8.0 → 4.13.20 (mineure); hyperframes 0.10.36 → 0.10.66 (corrective); mediapipe 1.2.0 → 1.5.0 (mineure); opencv-python 5.0.0.93 → 5.1.0.95 (mineure); onnxruntime 1.31.1 → 1.32.0 (mineure) |
+| Journal et état sans donnée sensible | **PASS** | 3 fichier(s) de journal lus : ni dossier personnel, ni nom d'utilisateur, ni clé |
+| Blender 5.2.3 trouvé hors du PATH, mascotte rendue | **PASS** | 2.0 s, 960x540, en 71 s |
 
 Bilan rendu par la vérification complète :
 
@@ -162,20 +165,20 @@ Bilan rendu par la vérification complète :
 | Python | required | **READY** | 3.14.4 | version suffisante |
 | FFmpeg | required | **READY** | 9.0.2 | une vidéo d'essai encodée puis relue ; une vidéo d'essai rendue pour de vrai |
 | Node.js | required | **READY** | 24.14.1 | exécute du code |
-| Moteur de création | required | **READY** | 4.0.540 | fichiers présents à la version fixée ; une vidéo d'essai rendue pour de vrai |
+| Moteur de création | required | **READY** | 4.0.550 | fichiers présents à la version fixée ; une vidéo d'essai rendue pour de vrai |
 | Sous-titres automatiques | recommended | **READY** |  | le modèle se charge et transcrit hors ligne |
 | Voix off gratuite | optional | **READY** |  | une phrase d'essai prononcée hors ligne |
 | Effets autour d'une personne | optional | **READY** |  | détection chargée (OpenCV 5.0.0) |
 | Styles de films | optional | **READY** | 1.64.1 | une image du film d'exemple rendue |
 | Interfaces animées | optional | **READY** | 1.64.1 | le navigateur de rendu démarre |
-| HyperFrames | optional | **READY** | 0.8.164 | version fixée déjà en cache |
+| HyperFrames | optional | **READY** | 0.10.36 | version fixée déjà en cache, avec le navigateur du moteur de création |
 | Contrôle de design | optional | **READY** |  | empreinte du détecteur vérifiée |
 | Blender | optional | **READY** | 5.2.3 | trouvé dans son dossier d'installation |
 | Git | optional | **READY** | 2.55.0 | présent |
 | uv | optional | **READY** | 0.12.10 | présent |
 | ElevenLabs (payant) | optional | **READY** |  | clé présente, valeur jamais lue. Service payant : chaque appel demande ton accord |
-| Essai vidéo : montage | required | **READY** |  | vidéo de 3.0 s faite et contrôlée en 5 s |
-| Essai vidéo : création | required | **READY** |  | vidéo de 3.2 s faite et contrôlée en 48 s |
+| Essai vidéo : montage | required | **READY** |  | vidéo de 3.0 s faite et contrôlée en 4 s |
+| Essai vidéo : création | required | **READY** |  | vidéo de 3.2 s faite et contrôlée en 14 s |
 
 Mascotte rendue par Blender : [assistant/mascotte-blender.jpg](preuves/assistant/mascotte-blender.jpg).
 
@@ -183,17 +186,17 @@ Versions fixées et dernières publiées (lecture seule, rien n'est mis à jour)
 
 | Paquet | Où | Fixée | Dernière | Écart |
 |---|---|---|---|---|
-| remotion | template | 4.0.540 | 4.0.542 | corrective |
-| three | template | 0.180.0 | 0.187.0 | majeure |
-| react | template | 19.1.0 | 19.3.1 | mineure |
-| playwright | prompt-motion | 1.64.1 | 1.65.0 | mineure |
-| playwright-core | modules/opuscar | 1.64.1 | 1.65.0 | mineure |
-| impeccable | modules/design-check | 4.8.0 | 4.8.2 | corrective |
-| hyperframes | cache de npm | 0.8.164 | 0.9.30 | majeure |
-| mediapipe | option effects | 1.2.0 | 1.2.2 | corrective |
-| opencv-python | option effects | 5.0.0.93 | 5.0.0.93 | à jour |
+| remotion | template | 4.0.550 | 4.0.551 | corrective |
+| three | template | 0.180.0 | 0.188.0 | majeure |
+| react | template | 19.3.1 | 19.3.1 | à jour |
+| playwright | prompt-motion | 1.64.1 | 1.66.1 | mineure |
+| playwright-core | modules/opuscar | 1.64.1 | 1.66.1 | mineure |
+| impeccable | modules/design-check | 4.8.0 | 4.13.20 | mineure |
+| hyperframes | cache de npm | 0.10.36 | 0.10.66 | corrective |
+| mediapipe | option effects | 1.2.0 | 1.5.0 | mineure |
+| opencv-python | option effects | 5.0.0.93 | 5.1.0.95 | mineure |
 | faster-whisper | option transcribe | 1.2.1 | 1.2.1 | à jour |
-| onnxruntime | option transcribe | 1.31.1 | 1.31.1 | à jour |
+| onnxruntime | option transcribe | 1.31.1 | 1.32.0 | mineure |
 | kokoro-onnx | option voice | 0.6.1 | 0.6.1 | à jour |
 
 L'installation de ce qui manque n'est pas dans ce tableau : sur cette machine, rien ne manquait. Elle est essayée sur le kit décompressé à neuf, section « Installation, portabilité, paquet », et par `tests/test_onboarding.py` avec des doublures.
@@ -251,14 +254,14 @@ Chaque cas a son manifeste validé, sa fiche et sa preuve dans `docs/preuves/rou
 
 | Test | Statut | Détail |
 |---|---|---|
-| ZIP créé par empaquetar.ps1 | **PASS** | 14.9 Mo |
+| ZIP créé par empaquetar.ps1 | **PASS** | 14.1 Mo |
 | empaquetar refuse d'écraser un ZIP sans -Sobrescribir | **PASS** | refus constaté |
-| Pas de perfil, de projets, de node_modules, de .git, d'état ni de journal | **PASS** | 799 entrées |
-| Aucune clé d'API | **PASS** | 467 fichiers lus |
+| Pas de perfil, de projets, de node_modules, de .git, d'état ni de journal | **PASS** | 802 entrées |
+| Aucune clé d'API | **PASS** | 469 fichiers lus |
 | Aucun terme personnel | **PASS** | liste fournie à l'exécution |
 | Premier lancement reconnu : moteur de création proposé, pas installé | **PASS** | phase first-launch, à accepter : engine-remotion |
 | Rien ne s'installe sans accord nommé | **PASS** | setup apply sans --approve est refusé |
-| instalar.ps1 sur le paquet extrait : trois éléments acceptés, installés, vérifiés | **PASS** | 109 s, code 0, 0 FAILED.  |
+| instalar.ps1 sur le paquet extrait : trois éléments acceptés, installés, vérifiés | **PASS** | 117 s, code 0, 0 FAILED. Navigateur du moteur copié depuis ce kit, non retéléchargé.  |
 | Deux vidéos d'essai faites pendant la vérification | **PASS** | out\essai-installation |
 | Après la vérification complète, le kit se dit prêt sans rien relancer | **PASS** | phase ready, verdict READY |
 | Les options non acceptées restent proposées, pas installées | **PASS** | sous-titres, voix et effets : sur demande |
@@ -273,8 +276,8 @@ Chaque cas a son manifeste validé, sa fiche et sa preuve dans `docs/preuves/rou
 | Modules présents dans le paquet | **PASS** | 66 styles, 51 effets, sans modèle ni environnement |
 | Moteur des styles depuis le paquet | **PASS** | npm ci puis une image du film Risograph |
 | Pas de téléchargement sans accord | **PASS** | le modèle de voix demande --approve-download |
-| Tests unitaires depuis le paquet | **PASS** | Ran 195 tests in 69.550s |
-| WSL Ubuntu, Python 3 : tests unitaires | **PASS** | Ran 195 tests in 28.299s OK (skipped=28) |
+| Tests unitaires depuis le paquet | **PASS** | Ran 241 tests in 58s |
+| WSL Ubuntu, Python 3 : tests unitaires | **PASS** | Ran 241 tests in 35.275s OK (skipped=31) |
 | WSL : montage et rendu | **NOT TESTED** | FFmpeg absent de WSL : tests de rendu sautés, pipeline non exécuté sous Linux |
 | Compositions sans police ni média réseau (lecture du code) | **PASS** | template\src |
 | Aperçu 3D interactif optionnel (modules/three-studio) | **PASS** | npm install, vite build, ouverture dans Chromium, boutons Saluer et Tourner cliqués, 0 erreur. Mascotte en formes simples : aperçu, pas un personnage fini. Commande : node tests/three_studio.mjs <copie> <image> |
@@ -304,7 +307,7 @@ Chaque cas a son manifeste validé, sa fiche et sa preuve dans `docs/preuves/rou
 | VRM avec `@pixiv/three-vrm` | **NOT TESTED** | Non installé |
 | Personnage articulé dans Blender (Rigify) | **NOT TESTED** | Seule la mascotte procédurale est rendue, voir la section de l'assistant |
 | FBX | **NOT TESTED** | Le routeur demande une conversion en GLB |
-| Blocs HyperFrames du catalogue | **NOT TESTED** | Noms vérifiés contre 0.8.164, un seul installé. Non rendus |
+| Blocs HyperFrames du catalogue | **NOT TESTED** | Noms vérifiés contre 0.10.36, un seul installé. Non rendus |
 | Herk Edit Kit | **NOT TESTED** | Optionnel, commit fixé vérifié, outil non lancé |
 | Option `-ConSkillsTerceros` | **NOT TESTED** | Écrirait dans `~/.claude/skills`, non lancée ici |
 | Rendu 4K | **NOT TESTED** | Profil présent, non lancé |

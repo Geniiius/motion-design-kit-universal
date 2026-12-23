@@ -1,10 +1,10 @@
 {
-    "unit":  "**PASS** : Ran 218 tests in 155.647s, via `python -m unittest discover -s tests -p \"test_*.py\"` (2026-11-17).",
+    "unit":  "**PASS** : Ran 241 tests in 146s, via `python tests/tout.py` (2026-12-23).",
     "install":  [
                     {
                         "test":  "ZIP créé par empaquetar.ps1",
                         "status":  "PASS",
-                        "detail":  "14.9 Mo"
+                        "detail":  "14.1 Mo"
                     },
                     {
                         "test":  "empaquetar refuse d\u0027écraser un ZIP sans -Sobrescribir",
@@ -14,12 +14,12 @@
                     {
                         "test":  "Pas de perfil, de projets, de node_modules, de .git, d\u0027état ni de journal",
                         "status":  "PASS",
-                        "detail":  "799 entrées"
+                        "detail":  "802 entrées"
                     },
                     {
                         "test":  "Aucune clé d\u0027API",
                         "status":  "PASS",
-                        "detail":  "467 fichiers lus"
+                        "detail":  "469 fichiers lus"
                     },
                     {
                         "test":  "Aucun terme personnel",
@@ -39,7 +39,7 @@
                     {
                         "test":  "instalar.ps1 sur le paquet extrait : trois éléments acceptés, installés, vérifiés",
                         "status":  "PASS",
-                        "detail":  "109 s, code 0, 0 FAILED. "
+                        "detail":  "117 s, code 0, 0 FAILED. Navigateur du moteur copié depuis ce kit, non retéléchargé. "
                     },
                     {
                         "test":  "Deux vidéos d\u0027essai faites pendant la vérification",
@@ -114,12 +114,12 @@
                     {
                         "test":  "Tests unitaires depuis le paquet",
                         "status":  "PASS",
-                        "detail":  "Ran 195 tests in 69.550s\r"
+                        "detail":  "Ran 241 tests in 58s\r"
                     },
                     {
                         "test":  "WSL Ubuntu, Python 3 : tests unitaires",
                         "status":  "PASS",
-                        "detail":  "Ran 195 tests in 28.299s\r OK (skipped=28)\r"
+                        "detail":  "Ran 241 tests in 35.275s\r OK (skipped=31)\r"
                     },
                     {
                         "test":  "WSL : montage et rendu",

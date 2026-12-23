@@ -28,7 +28,7 @@ Ce qui reste, par ordre d'utilité. Rien ici n'est annoncé comme existant.
 | Suivi de caméra pour `Hibrido` | Moyenne | Sans lui, seules les prises fixes s'intègrent bien |
 | Bouche phonétique pour FR et ES | Moyenne | Aujourd'hui la bouche suit les lettres minutées, pas les phonèmes |
 | Comparaison visuelle automatique entre plans d'un personnage | Moyenne | La continuité repose sur une fiche unique et un contrôle à l'œil |
-| Rendu partiel et reprise après échec | Moyenne | Chaque scène est relancée en entier aujourd'hui |
+| Rendu partiel et reprise après échec | Moyenne | Une coupure du réseau relance le rendu, mais depuis le début |
 | Sous-agents par scène pour films longs | Moyenne | Méthode décrite dans `docs/STORYBOARD-AGENCY.md`, non outillée |
 | Masquage et séparation de plans depuis une photo | Basse | Exige un modèle de segmentation local |
 | Sorties Lottie, Rive, APNG | Basse | Seul le GIF passe par `to-gif.ps1` |
@@ -43,8 +43,10 @@ Ce qui reste, par ordre d'utilité. Rien ici n'est annoncé comme existant.
 
 - `hyperframes-starter` charge GSAP depuis un CDN : son rendu dépend du réseau.
 - Les skills tiers (option `-ConSkillsTerceros`) ne sont pas fixés par commit : la CLI ne le permet pas telle qu'elle est utilisée. Option désactivée par défaut.
-- HyperFrames reste en 0.8.164 alors que 0.9.28 existe (lu par `updates` le 10 novembre 2026) : à réévaluer si un bloc récent devient nécessaire. Remotion, Playwright, three, React, Impeccable et mediapipe ont aussi une version plus récente : aucune n'est adoptée sans essai.
+- Des versions plus récentes existent et ne sont pas adoptées (lu par `updates` le 23 décembre 2026) : three 0.188.0, parce que la 0.187.0 essayée change la lumière des scènes ; Playwright 1.66.1, qui demande de retélécharger un navigateur ; Impeccable 4.13.20, dont le programme serait à réauditer ; mediapipe, OpenCV et ONNX Runtime, sans besoin constaté. Remotion 4.0.551 corrige `semver`, déjà remplacé ici.
 - `modules/three-studio` n'a pas de fichier de verrouillage : l'assistant ne le propose pas.
+- Pillow 13.0.0 a une alerte modérée sans correctif publié (GHSA-rr9w-vmjp-9cg9, dans `ImageMath`, que le kit n'utilise pas).
+- Une image abîmée vue une fois sur une page web qui entrait dans le cadre (décembre 2026) n'a jamais été reproduite. Le défaut trouvé et corrigé touche les dessins vectoriels : le lien entre les deux n'est pas prouvé.
 - La validation du manifeste couvre les mots-clés JSON Schema utilisés, pas toute la norme.
 - Le contrôle qualité ne vérifie pas lui-même que le texte reste dans les zones sûres : il produit une image pour le contrôle visuel.
 

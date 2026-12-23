@@ -57,7 +57,7 @@ Claude Code's own instructions and your global skills are not counted: they cost
 ## Cost economy
 
 - **Local by default.** Every engine runs on your computer: a video costs no API fee.
-- **Paid only with a yes.** ElevenLabs needs approval for each call, stays under the manifest's cost ceiling (`cost_ceiling`, 0 by default), reports the characters billed, and is cached.
+- **Paid only with a yes.** ElevenLabs needs approval for each call, stays under the manifest's cost ceiling (`cost_ceiling`, 0 by default), and is cached. A voice is priced before the yes, its library rate included (`voice-cost`); a call estimated above the approved figure is refused (`--max-credits`); the credits really billed are read from the account history right after the call.
 - **Compute.** Renders start as drafts (640 px wide). Review and final come once the draft is right.
 - **Hardware encoder.** It is used only for videos longer than five minutes, and only if it produced a file during the machine check.
 

@@ -17,12 +17,14 @@ export const LottieClip: React.FC<{ src: string; size: number; loop?: boolean; p
   useEffect(() => {
     fetch(src.startsWith("http") ? src : staticFile(src))
       .then((r) => r.json())
-      .then((json) => {
-        setData(json);
-        continueRender(handle);
-      })
+      .then(setData)
       .catch((err) => cancelRender(err));
-  }, [handle, src]);
+  }, [src]);
+
+  // La captura se permite cuando <Lottie> ya está montado (él mismo espera a su dibujo), no al recibir el archivo.
+  useEffect(() => {
+    if (data) continueRender(handle);
+  }, [data, handle]);
 
   if (!data) return null;
   return <Lottie animationData={data} loop={loop} playbackRate={playbackRate} style={{ width: size, height: size }} />;

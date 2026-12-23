@@ -1,6 +1,6 @@
 {
-"version": "0.8.164",
-"commit": "4d6b5be33bda39c5f4572fbe383a3f5f6e68e315",
+"version": "0.10.36",
+"commit": "e10d4a3f0c79324c1d8a193bce9e3f42e17c9394",
 "licence": "Apache-2.0",
 "blocks": [
 "ai-answer-rank",
@@ -283,6 +283,7 @@
 "directional-wipe",
 "drift-hold",
 "dynamic-grid",
+"echo-smear",
 "echo-trail",
 "extended-keyframe",
 "facet-morph",

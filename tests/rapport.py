@@ -146,7 +146,7 @@ def report():
             '| VRM avec `@pixiv/three-vrm` | **NOT TESTED** | Non installé |',
             '| Personnage articulé dans Blender (Rigify) | **NOT TESTED** | Seule la mascotte procédurale est rendue, voir la section de l\'assistant |',
             '| FBX | **NOT TESTED** | Le routeur demande une conversion en GLB |',
-            '| Blocs HyperFrames du catalogue | **NOT TESTED** | Noms vérifiés contre 0.8.164, un seul installé. Non rendus |',
+            '| Blocs HyperFrames du catalogue | **NOT TESTED** | Noms vérifiés contre 0.10.36, un seul installé. Non rendus |',
             '| Herk Edit Kit | **NOT TESTED** | Optionnel, commit fixé vérifié, outil non lancé |',
             '| Option `-ConSkillsTerceros` | **NOT TESTED** | Écrirait dans `~/.claude/skills`, non lancée ici |',
             '| Rendu 4K | **NOT TESTED** | Profil présent, non lancé |',

@@ -6,7 +6,7 @@ Généré depuis `presets/`. Recherche : `python -m universal.cli catalog <mots>
 
 - **demontre** : rendu dans ce kit, preuve dans docs/preuves
 - **recette** : moteur et méthode présents, pas d'échantillon dédié
-- **bloc-hf** : bloc HyperFrames 0.8.164 existant, non rendu ici
+- **bloc-hf** : bloc HyperFrames 0.10.36 existant, non rendu ici
 - **externe** : exige des assets ou un logiciel absents
 
 ## Directions artistiques

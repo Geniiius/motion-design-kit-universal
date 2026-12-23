@@ -2,7 +2,7 @@
 
 La estructura que mejor funciona: **entradas** (lo que hay que pedir) → **dirección** (el gusto,
 lo prohibido) → **estructura** (el desarrollo, al ritmo de los tiempos) → **construcción** (las
-reglas técnicas). Rellenar los `[corchetes]` y pegar en Claude Code abierto en `Motion-Design-Kit/`.
+reglas técnicas). Rellenar los `[corchetes]` y pegar en Claude Code abierto en la carpeta del kit.
 
 ---
 

@@ -6,7 +6,7 @@
 
 **Describe the video. Claude Code makes it on your computer, then checks the result.**
 
-[Guide en français](LISEZ-MOI.md) · [Guía en español](LEEME.md) · [Starter message](PROMPT-INSTALACION.txt) · [Test report](docs/TEST-REPORT.md) · [Security](SECURITY.md) · MIT licence · v3.1.0
+[Guide en français](LISEZ-MOI.md) · [Guía en español](LEEME.md) · [Starter message](PROMPT-INSTALACION.txt) · [Test report](docs/TEST-REPORT.md) · [Security](SECURITY.md) · MIT licence · v3.3.0
 
 A video studio for [Claude Code](https://claude.com/download). You say what you need in plain words and hand over your files if you have any. Claude picks the tools, makes the video and checks it. Nobody types a command.
 
@@ -95,14 +95,14 @@ The kit is built so that Claude reads little and decides well. Measured on v3.1.
 | One contact sheet, instead of ten separate frames | one 1600×360 image | 770 instead of 12,300 |
 | The readable transcript, instead of word timings | 5.4 times smaller | |
 
-Everything runs locally by default, so a video costs no API fee. Paid calls (ElevenLabs) need a yes for each call, stay under a cost ceiling and are cached, so the same line is never paid for twice. Renders start as drafts.
+Everything runs locally by default, so a video costs no API fee. Paid calls (ElevenLabs) need a yes for each call, stay under a cost ceiling and are cached, so the same line is never paid for twice. Before asking, the kit reads the real price of the voice: a voice from the ElevenLabs library can cost two or three times more per character, and the figure you approve includes it. Right after the call, it reads what your account was really charged. Renders start as drafts.
 
 ## What was tested, and what was not
 
 Tested on a Windows 11 laptop (Intel Core processor, entry-level NVIDIA graphics card):
 
-- 218 unit tests in version 3.2.0; the 195 tests of version 3.1.0 also ran under Linux in WSL (without FFmpeg, 28 skipped) and in a raw download with no engine installed (3 skipped).
-- 13 engine regression checks and 12 real cases on a provided video, including a 20-minute video with 343 cuts.
+- 241 unit tests in version 3.3.0: in the kit, in a freshly unzipped copy without its options, and under Linux in WSL (without FFmpeg, 31 skipped).
+- 16 checks of the real engines and 12 real cases on a provided video, including a 20-minute video with 343 cuts.
 - The setup assistant end to end, and the kit unzipped into an empty folder: first launch, refusal to install without approval, approved installation, two test videos, ready. 26 checks.
 
 Not tested yet:
@@ -131,6 +131,7 @@ Every claim is backed by a file in [docs/preuves](docs/preuves) and summarised i
 | `universal/` | The kit itself: routing, inventory, treatments, montage, voice, quality check, setup assistant. Python standard library only |
 | `universal/workflows/` | Treatments of a provided video, one file each |
 | `template/`, `prompt-motion/`, `hyperframes-starter/` | Creation engines |
+| `template/src/proyectos/` | Your own films, one folder each. Git and the shared ZIP leave them out |
 | `modules/` | Optional modules, pinned and installed inside the kit |
 | `.claude/skills/` | The kit's 21 skills, loaded when the folder is opened in Claude Code |
 | `docs/`, `tests/` | Documentation, tests and their evidence |

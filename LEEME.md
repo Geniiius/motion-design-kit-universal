@@ -87,7 +87,7 @@ En macOS o Linux: `./instalar.sh`.
 | Efectos alrededor de una persona | Opcional | 450 MB | Texto detrás de la cabeza, reencuadre que sigue la cara |
 | Estilos de película | Opcional | 400 MB | Películas escritas en código en 66 estilos |
 | Interfaces animadas | Opcional | 370 MB | Demostraciones de interfaz |
-| HyperFrames, control de diseño | Opcional | variable, 20 MB | Bloques listos para usar, revisión de páginas |
+| HyperFrames, control de diseño | Opcional | 115 MB, 20 MB | Bloques listos para usar, revisión de páginas |
 | Blender, Git, uv | Opcional | herramientas del equipo | Render 3D de una mascota, demostraciones, instalación más rápida |
 
 Si solo quieres montar y tratar vídeos que ya tienes, puedes rechazar el motor de creación: el informe lo anotará como una
@@ -226,6 +226,8 @@ Con **ElevenLabs**, cada generación consume créditos y Claude te pide un «sí
 | Efectos de sonido | «Añade un whoosh en cada transición y un clic en el botón» |
 | Subtítulos | «Transcribe la voz y añade subtítulos animados» |
 
+Antes de pedirte el «sí», Claude lee el precio real de la voz: una voz de la biblioteca de ElevenLabs puede costar dos o tres veces más por carácter, y la cifra que apruebas ya lo incluye. Justo después de la llamada, lee lo que tu cuenta pagó de verdad.
+
 Cada generación consume **créditos de tu cuenta de ElevenLabs**. Consulta tu saldo en
 https://elevenlabs.io/app/subscription.
 
@@ -298,7 +300,7 @@ estaba ya instalado. La primera vez, comprueba el resultado con Claude.
 | `universal\` | Enrutador, inventario de archivos, manifiesto, montaje, tratamientos de un vídeo entregado, voz local, control de calidad, asistente |
 | `template\` | Proyecto **Remotion**: Promo, Reel de texto, logo, explainer de datos, personaje 3D, escena de cine, parallaxe |
 | `prompt-motion\` | Motor del estilo **prompt-motion.com** |
-| `hyperframes-starter\` | Proyecto **HyperFrames** 0.8.164 |
+| `hyperframes-starter\` | Proyecto **HyperFrames** 0.10.36 |
 | `modules\` | Opcionales, se instalan dentro del kit con versiones fijadas: **efectos sobre una persona** (`video-effects`) y **66 estilos de película en código** (`opuscar`) |
 | `presets\` | Catálogo de estilos y direcciones artísticas |
 | `.claude\skills\` | Skills del kit: se cargan al abrir esta carpeta |
@@ -343,10 +345,15 @@ python -m universal.cli qc --video out/proyecto/proyecto.mp4 --frames out/prueba
 python -m universal.cli catalog logo
 python -m universal.cli doctor
 
+# Películas del motor de creación: las de la plantilla y las tuyas (template/src/proyectos/<proyecto>/registro.tsx)
+python -m universal.cli creation list
+python -m universal.cli creation still Promo-Reel --at 0.5,3,8 -o out/promo/cuadros    # imágenes de control
+python -m universal.cli creation render Promo-Reel -o out/promo/promo.mp4 --profile final
+
 # Plantilla Remotion
 cd template
 npm run studio                                     # editor visual en el navegador
-npx remotion render Promo-Reel out\promo.mp4        # renderizar una composición
+npx remotion render Promo-Reel out\promo.mp4        # renderizar una composición (desde la raíz es más rápido: creation render)
 .\scripts\render-all.ps1 -Filtro Promo              # todos los formatos de un vídeo
 .\scripts\ffmpeg\add-audio.ps1 out\promo.mp4 -Musica public\audio\musica\pista.mp3 -Voz public\audio\voz\locucion.mp3
 .\scripts\ffmpeg\social-export.ps1 out\promo-audio.mp4 -Plataforma instagram
@@ -358,10 +365,9 @@ cd prompt-motion
 node render.mjs compositions\studio-hud.html --stills 1,3,5   # imágenes de control
 node render.mjs compositions\studio-hud.html                  # MP4
 
-# HyperFrames
-cd hyperframes-starter
-npm run dev        # editor
-npm run render     # MP4
+# HyperFrames, desde la raíz del kit (con el navegador que ya está instalado)
+python -m universal.cli hyperframes preview hyperframes-starter   # editor
+python -m universal.cli hyperframes render hyperframes-starter    # MP4
 ```
 
 Opciones de `instalar.ps1`: `-Idioma fr|es|en`, `-Aprobar "a,b"` (instala solo eso, sin preguntas), `-SoloElevenLabs`, `-SinElevenLabs`, `-ConHerk`, `-ConSkillsTerceros`.
